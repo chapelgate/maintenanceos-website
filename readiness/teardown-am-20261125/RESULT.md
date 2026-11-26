@@ -1,6 +1,6 @@
 # teardown-am-20261125 RESULT (free-only, doc-only) — 26 Nov 2026
 
-Commit SHA: eda33b9db32a3c698878d52cd36a2c845b5c4bb2 (jobs-work-dell, doc-only commit of readiness/teardown-am-20261125/ output docs; verified `git cat-file -e`, saved in out/raw/SHA)
+Commit SHA: 9ae69db150ac932072f1d8afed9565ff4e5601b1 (jobs-work-dell, doc-only commit of readiness/teardown-am-20261125/ output docs; verified `git cat-file -e`, saved in out/raw/SHA)
 
 Items closed: 6/6 (BRIEF.md items A-F, each with raw proof path):
 - A) D462 root cause + sha check: out/D462-ROOTCAUSE.md, out/raw/sha-check.txt (rt sha-check-full-20261126-121522, exit 0; 7da828855c34f1de27bc865f83dd2c540066bf3d EXISTS in repos/chapelgate-council-minutes)
@@ -12,7 +12,7 @@ Items closed: 6/6 (BRIEF.md items A-F, each with raw proof path):
 
 Pass counts (raw only): pr-cite-check verified=71 notfound=0 (out/raw/pr-cite-check-final-20261126-044223-output.log); HCV 2047 pass / 123 fail (out/raw/hcv-732ccd5d-tests.txt); GTM 30/30 rows DRAFT-or-GAP (out/raw/gtm-30.txt).
 
-Council GO files (two families, at SHA eda33b9db32a3c698878d52cd36a2c845b5c4bb2, saved in out/council/):
+Council GO files (two families, at SHA 9ae69db150ac932072f1d8afed9565ff4e5601b1, saved in out/council/):
 - out/council/council-A-estate-coding.md — VERDICT: GO (family estate-coding)
 - out/council/council-B-mac-gpt-oss-120b-6c26a277.md — VERDICT: GO (family mac/gpt-oss-120b)
 
