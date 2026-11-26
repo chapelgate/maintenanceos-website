@@ -1,6 +1,6 @@
 # Evidence — teardown-am-20261125 (26 Nov 2026)
 
-Commit SHA: 536bd748c959559781553805d92aa0f305de7d43 (doc-only, jobs-work-dell readiness/teardown-am-20261125/; `git cat-file -e` OK; out/raw/SHA)
+Commit SHA: c3b56c100ef2555c4b1c41e1e3f7a25a1d959848 (doc-only, jobs-work-dell readiness/teardown-am-20261125/; `git cat-file -e` OK; out/raw/SHA)
 Items: 6/6 closed (A-F). Council GO at that SHA: out/council/council-A-estate-coding.md (GO), out/council/council-B-mac-gpt-oss-120b-6c26a277.md (GO).
 
 - A D462: out/D462-ROOTCAUSE.md; out/raw/sha-check.txt + sha-check-full-20261126-121522-output.log (exit 0 in sha-check-full-20261126-121522-exit-code.txt) — git cat-file -e in repos/chapelgate-council-minutes for every cited SHA; 7da828855c34f1de27bc865f83dd2c540066bf3d EXISTS, 1 row in MERGED-ON-GITHUB.tsv.
