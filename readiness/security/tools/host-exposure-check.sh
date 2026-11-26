@@ -8,6 +8,6 @@ D=$(dirname "$(readlink -f "$0")"); AL=$D/host-exposure-allowlist.txt; OUT=${1:-
   while read -r addr; do p=${addr##*:}
     if grep -qxE "^$p( .*)?$" "$AL" 2>/dev/null; then echo "ALLOWED $addr"; else echo "EXPOSED $addr"; bad=1; fi
   done < <(ss -tlnH | awk '{print $4}' | grep -E '^(0\.0\.0\.0|\[::\]|\*):' | sort -u)
-  docker ps --format '{{.Names}} {{.Ports}}' | grep -E '0\.0\.0\.0|\[::\]' | sed 's/^/DOCKER-WILDCARD /' && bad=1
+  dw=$(docker ps --format '{{.Names}} {{.Ports}}' | grep -E '0\.0\.0\.0|\[::\]'); [ -n "$dw" ] && { echo "$dw" | sed 's/^/DOCKER-WILDCARD /'; bad=1; }
   echo "RESULT $([ $bad = 0 ] && echo PASS || echo FAIL)"; } > "$OUT"
 exit $bad
