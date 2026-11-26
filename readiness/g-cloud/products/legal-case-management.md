@@ -39,16 +39,16 @@ Source: Legal Case Management repo @ 9f58a310a17ae5c6e5a5ed17f08d8b44d60dfdbe. C
 
 ## Known gaps
 
-- Pilot runtime (single tenant) — not multi-tenant SaaS as-is [readiness/gtm/lcm/contract-terms.md:9]
-- Smoke tests fail on missing docs/PILOT_BRIEF.md (infrastructure issue) [readiness/gtm/lcm/DEMO-SCRIPT.md:210]
-- No live production deployment [TO CONFIRM] [readiness/gtm/lcm/SECURITY-PACK.md:5]
-- Contract type: Single-tenant pilot workspace [readiness/gtm/lcm/contract-terms.md:9]
-- Retention: 30 days after pilot end proposed, not codified in code [readiness/gtm/lcm/dpia.md:52]
-- Uptime SLA: not applicable (product is NO-GO) [readiness/gtm/lcm/contract-terms.md:11]
-- Support schedule: ad-hoc, no formal SLA [readiness/gtm/lcm/contract-terms.md:21]
-- DPIA approval status: draft only - pending Partner DPO sign-off (Art. 35 GDPR) [readiness/gtm/lcm/dpia.md:98]
-- Hosting residency verification: DigitalOcean lon1 claimed but not evidenced [readiness/gtm/lcm/dpia.md:59-60]
-- Backup location confirmation: age-encrypted backups claimed but location not documented [readiness/gtm/lcm/data-protection-pack.md:39]
+- Pilot runtime (single tenant) — not multi-tenant SaaS as-is [readiness/gtm/lcm/contract-terms.md:9] [TO CONFIRM]
+- Smoke tests fail on missing docs/PILOT_BRIEF.md (infrastructure issue) [readiness/gtm/lcm/DEMO-SCRIPT.md:210] [TO CONFIRM]
+- No live production deployment [readiness/gtm/lcm/SECURITY-PACK.md:5] [TO CONFIRM]
+- Contract type: Single-tenant pilot workspace [readiness/gtm/lcm/contract-terms.md:9] [TO CONFIRM]
+- Retention: 30 days after pilot end proposed, not codified in code [readiness/gtm/lcm/dpia.md:52] [TO CONFIRM]
+- Uptime SLA: not applicable (product is NO-GO) [readiness/gtm/lcm/contract-terms.md:11] [TO CONFIRM]
+- Support schedule: ad-hoc, no formal SLA [readiness/gtm/lcm/contract-terms.md:21] [TO CONFIRM]
+- DPIA approval status: draft only - pending Partner DPO sign-off (Art. 35 GDPR) [readiness/gtm/lcm/dpia.md:98] [TO CONFIRM]
+- Hosting residency verification: DigitalOcean lon1 claimed but not evidenced [readiness/gtm/lcm/dpia.md:59-60] [TO CONFIRM]
+- Backup location confirmation: age-encrypted backups claimed but location not documented [readiness/gtm/lcm/data-protection-pack.md:39] [TO CONFIRM]
 
 ## Version
 

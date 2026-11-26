@@ -40,13 +40,13 @@ Source: Public Sector Citizen Agent repo @ 897cec32. Canonical copy: readiness/g
 
 ## Known gaps
 
-- Voice out of this release [TO CONFIRM] [readiness/gtm/ca/DEMO-SCRIPT.md:222]
-- Approved knowledge is PILOT SAMPLE ONLY — must be replaced with buyer-approved info [TO CONFIRM] [readiness/gtm/ca/DEMO-SCRIPT.md:227]
-- No live production deployment [TO CONFIRM] [readiness/gtm/ca/SECURITY-PACK.md:5]
-- AUTHZ/TENANT isolation NOT PROVED — single config/approved_knowledge.json, no tenant key [TO CONFIRM] [readiness/gtm/ca/SALES-PAGE.md:60]
-- WCAG 2.2 AA claim status [TO CONFIRM] [readiness/gtm/ca/DEMO-SCRIPT.md:226]
-- DPIA sign-off status [TO CONFIRM] [readiness/gtm/ca/dpia.md:85]
-- G-Cloud listing status [TO CONFIRM] [readiness/gtm/ca/DEMO-SCRIPT.md:224]
+- Voice out of this release [readiness/gtm/ca/DEMO-SCRIPT.md:222] [TO CONFIRM]
+- Approved knowledge is PILOT SAMPLE ONLY — must be replaced with buyer-approved info [readiness/gtm/ca/DEMO-SCRIPT.md:227] [TO CONFIRM]
+- No live production deployment [readiness/gtm/ca/SECURITY-PACK.md:5] [TO CONFIRM]
+- AUTHZ/TENANT isolation NOT PROVED — single config/approved_knowledge.json, no tenant key [readiness/gtm/ca/SALES-PAGE.md:60] [TO CONFIRM]
+- WCAG 2.2 AA claim status [readiness/gtm/ca/DEMO-SCRIPT.md:226] [TO CONFIRM]
+- DPIA sign-off status [readiness/gtm/ca/dpia.md:85] [TO CONFIRM]
+- G-Cloud listing status [readiness/gtm/ca/DEMO-SCRIPT.md:224] [TO CONFIRM]
 
 ## Version
 
