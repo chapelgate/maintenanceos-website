@@ -36,7 +36,7 @@ export function sanitizeHtml(html: string): string {
       "target",
       "rel",
       "class",
-      "tabIndex",
+      "tabindex",
       "dateTime",
       "id",
       "aria-labelledby",

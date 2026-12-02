@@ -45,7 +45,7 @@ test("markdownToHtml: blockquote", () => {
 
 test("markdownToHtml: table", () => {
   const out = markdownToHtml("| A | B |\n|---|---|\n| 1 | 2 |");
-  assert.ok(out.includes("<div class=\"overflow-x-auto my-6\""));
+  assert.ok(out.includes("<div class=\"overflow-x-auto my-6\" tabindex=\"0\">"));
   assert.ok(out.includes("<table class=\"min-w-full divide-y divide-border\""));
   assert.ok(out.includes("<td class=\"px-4 py-3 text-sm text-ink\">1</td>"));
 });

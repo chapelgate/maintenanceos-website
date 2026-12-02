@@ -1,8 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// Use WebKit for all tests in this file
-test.use({ browserName: 'webkit' });
+test.use({ browserName: 'chromium' });
 
 const pages = [
   '/',

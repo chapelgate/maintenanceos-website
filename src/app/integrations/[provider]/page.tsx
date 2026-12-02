@@ -80,7 +80,7 @@ export default async function ProviderPage({ params }: ProviderPageProps) {
 
       <section className="mx-auto max-w-4xl space-y-12 px-4 py-12">
         <div className="rounded-[var(--mos-radius-lg)] border border-border bg-surface p-6 space-y-6">
-          <div className="flex items-center gap-4">
+          <div className="flex min-w-0 items-center gap-4">
             <div
               className="flex-shrink-0 flex h-16 w-16 items-center justify-center rounded-xl bg-paper"
               aria-hidden="true"
@@ -92,9 +92,9 @@ export default async function ProviderPage({ params }: ProviderPageProps) {
                 aria-label={config.name}
               />
             </div>
-            <div>
+            <div className="min-w-0">
               <h2 className="text-2xl font-semibold text-ink">{config.name}</h2>
-              <p className="mt-1 text-muted">{config.description}</p>
+              <p className="mt-1 break-words text-muted">{config.description}</p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-medium ${
                   isAvailable
@@ -178,7 +178,7 @@ export default async function ProviderPage({ params }: ProviderPageProps) {
           </p>
           <ul className="space-y-2" role="list">
             {config.scopes.map((scope, i) => (
-              <li key={i} className="rounded-[var(--mos-radius-md)] border border-border bg-surface px-3 py-2 text-sm font-mono text-muted">
+              <li key={i} className="break-all rounded-[var(--mos-radius-md)] border border-border bg-surface px-3 py-2 text-sm font-mono text-muted">
                 {scope.replace(/'/g, "&apos;")}
               </li>
             ))}

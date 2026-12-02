@@ -1,9 +1,17 @@
-# 39-gdpr-accountability — Parked Items
+# 39-gdpr-accountability — Parked items
 
-- DPIA sign-off: 13 drafts in compliance/dpia/ all DRAFT — need DPO and Chapelgate sign-off (ICO fee decision pending)
-- ICO fee payment: PARKED — requires Andy spend decision, not engineering blocker
-- Lawful basis determination per product: PARKED — each product must specify Art 6 basis
-- Privacy notice review: PARKED — need to verify all 13 products have complete, accessible notices covering lawful basis, rights, retention
-- SAR/breach legal review: PARKED — legal team to confirm ≤30 day SAR and ≤72 hour breach processes
-- International transfers safeguards: PARKED — SCCs / adequacy decisions status per product transfer
-- Retention schedule enforcement: PARKED — need to verify automated deletion configs exist and are tested
+Each item needs an Andy, DPO or legal decision or spend. None is an engineering blocker. Status shows GAP (PARKED) because the control is still open.
+
+- DPIA sign-off: 13 drafts in compliance/dpia/ are "DRAFT — NOT SIGNED OFF". DPO and Chapelgate sign-off needed. Status: GAP (PARKED).
+- ICO data protection fee: payment or exemption decision needed. Spend is Andy's decision. Status: GAP (PARKED).
+- Lawful basis determination per product: the controller must choose an Art 6 basis. Status: GAP (PARKED).
+- Privacy notice legal review: confirm notices cover lawful basis, rights and retention. Status: GAP (PARKED).
+- SAR and breach legal review: legal confirmation of the one-month SAR and 72-hour breach processes. Status: GAP (PARKED).
+- International transfer safeguards: IDTA / SCC / adequacy status per provider, decided by the controller and counsel. Status: GAP (PARKED).
+- Retention schedule enforcement: decide and approve periods; any deletion needs a separate approval. Status: GAP (PARKED).
+- DPO designation (Art 37–39): Andy decision. Status: PARKED.
+
+## EVIDENCE
+- Parked log: jobs-work-dell/readiness/PARKED.md (append-only).
+- Tender register: jobs-work-dell/readiness/TENDER-REGISTER.md.
+- Each item is a decision for Andy or counsel, not a missing engineering artifact.
