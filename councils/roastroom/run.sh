@@ -83,6 +83,7 @@ export OMNIROUTE_BASE_URL="${OMNIROUTE_BASE_URL:-http://127.0.0.1:20128}"
 call_omniroute() {
     local prompt="$1"
     local temp_file=$(mktemp)
+    local rc=0
 
     # Write prompt to temp file (avoid escaping issues)
     printf '%s' "$prompt" > "$temp_file"
@@ -109,7 +110,7 @@ data = {
 
 req = urllib.request.Request(url, data=json.dumps(data).encode(), headers=headers)
 try:
-    with urllib.request.urlopen(req, timeout=180) as resp:
+    with urllib.request.urlopen(req, timeout=600) as resp:
         code = getattr(resp, 'status', None) or resp.getcode()
         result = json.load(resp)
         msg = (result.get('choices') or [{}])[0].get('message') or {}
@@ -122,9 +123,10 @@ except urllib.error.HTTPError as e:
 except Exception as e:
     print(f'ERROR: {e}', file=sys.stderr)
     sys.exit(1)
-"
+" || rc=$?
 
     rm -f "$temp_file"
+    return "$rc"
 }
 
 # Run rounds
@@ -137,61 +139,37 @@ ROUND2=$(call_omniroute "$(build_prompt 2 "$QUESTION" "$ROUND1")")
 echo "$ROUND2"
 
 echo "=== ROUND 3: VOTE ===" >&2
-ROUND3=$(call_omniroute "$(build_prompt 3 "$QUESTION" "$ROUND1\n\n$ROUND2")")
+ROUND3=$(call_omniroute "$(build_prompt 3 "$QUESTION" "$ROUND1"$'\n\n'"$ROUND2")")
 echo "$ROUND3"
 
-# Build final verdict
-cat > "$VERDICT_FILE" <<EOF
-# ROASTROOM COUNCIL VERDICT
-
-**Question:** $QUESTION
-**Timestamp:** $TIMESTAMP
-**Model:** $MODEL
-
----
-
-## ROUND 1: DEBATE
-
-$ROUND1
-
----
-
-## ROUND 2: REBUTTAL
-
-$ROUND2
-
----
-
-## ROUND 3: VOTE
-
-$ROUND3
-
----
-
-## VOTE TALLY
-
-$(echo "$ROUND3" | grep -i 'vote[^a-z]*PASS' | wc -l || true) PASS
-$(echo "$ROUND3" | grep -i 'vote[^a-z]*FAIL' | wc -l || true) FAIL
-$(echo "$ROUND3" | grep -i 'vote[^a-z]*ABSTAIN' | wc -l || true) ABSTAIN
-
----
-
-## FINAL VERDICT
-
-EOF
-
-# Determine final verdict
+# Build final verdict. Model output is written as data via printf, never expanded as shell text.
 PASS_COUNT=$(echo "$ROUND3" | grep -i 'vote[^a-z]*PASS' | wc -l || true)
 FAIL_COUNT=$(echo "$ROUND3" | grep -i 'vote[^a-z]*FAIL' | wc -l || true)
 ABSTAIN_COUNT=$(echo "$ROUND3" | grep -i 'vote[^a-z]*ABSTAIN' | wc -l || true)
 
 if [[ $PASS_COUNT -gt $FAIL_COUNT ]]; then
-    echo "PASS - Roastroom council majority recommends proceeding." >> "$VERDICT_FILE"
+    FINAL_LINE="PASS - Roastroom council majority recommends proceeding."
 elif [[ $FAIL_COUNT -gt $PASS_COUNT ]]; then
-    echo "FAIL - Roastroom council majority recommends against." >> "$VERDICT_FILE"
+    FINAL_LINE="FAIL - Roastroom council majority recommends against."
 else
-    echo "SPLIT - Roastroom council evenly divided. Requires tie-break." >> "$VERDICT_FILE"
+    FINAL_LINE="SPLIT - Roastroom council evenly divided. Requires tie-break."
 fi
+
+{
+    printf '%s\n' "# ROASTROOM COUNCIL VERDICT" "" \
+        "**Question:** $QUESTION" \
+        "**Timestamp:** $TIMESTAMP" \
+        "**Model:** $MODEL" "" "---" "" \
+        "## ROUND 1: DEBATE" ""
+    printf '%s\n' "$ROUND1"
+    printf '%s\n' "" "---" "" "## ROUND 2: REBUTTAL" ""
+    printf '%s\n' "$ROUND2"
+    printf '%s\n' "" "---" "" "## ROUND 3: VOTE" ""
+    printf '%s\n' "$ROUND3"
+    printf '%s\n' "" "---" "" "## VOTE TALLY" "" \
+        "$PASS_COUNT PASS" "$FAIL_COUNT FAIL" "$ABSTAIN_COUNT ABSTAIN" "" \
+        "---" "" "## FINAL VERDICT" "" "$FINAL_LINE"
+} > "$VERDICT_FILE"
 
 echo "Verdict written to: $VERDICT_FILE"
 cat "$VERDICT_FILE"
