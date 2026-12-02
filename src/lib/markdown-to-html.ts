@@ -1,4 +1,4 @@
-import { sanitizeHtml } from "./sanitize";
+import { sanitizeHtml } from "./sanitize.ts";
 
 /**
  * Convert a simple markdown subset to sanitised HTML.
@@ -41,7 +41,7 @@ export function markdownToHtml(content: string): string {
             .join("");
           return `<tr class="bg-surface/300">${cells}</tr>`;
         });
-        return `<div class="overflow-x-auto my-6" tabIndex={0}><table class="min-w-full divide-y divide-border"><tbody>${rows.join("")}</tbody></table></div>`;
+        return `<div class="overflow-x-auto my-6" tabindex="0"><table class="min-w-full divide-y divide-border"><tbody>${rows.join("")}</tbody></table></div>`;
       }
 
       // Blockquote
