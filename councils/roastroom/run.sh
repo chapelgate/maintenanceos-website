@@ -89,7 +89,7 @@ call_omniroute() {
     printf '%s' "$prompt" > "$temp_file"
 
     python3 -c "
-import json, sys, os, urllib.request, urllib.error
+import json, sys, os, time, urllib.request, urllib.error
 
 with open('$temp_file', 'r') as f:
     prompt = f.read()
@@ -107,22 +107,29 @@ data = {
     'temperature': 0.7,
     'max_tokens': 8000
 }
+body = json.dumps(data).encode()
 
-req = urllib.request.Request(url, data=json.dumps(data).encode(), headers=headers)
-try:
-    with urllib.request.urlopen(req, timeout=600) as resp:
-        code = getattr(resp, 'status', None) or resp.getcode()
-        result = json.load(resp)
+for attempt in range(1, 5):
+    req = urllib.request.Request(url, data=body, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=600) as resp:
+            code = getattr(resp, 'status', None) or resp.getcode()
+            result = json.load(resp)
         msg = (result.get('choices') or [{}])[0].get('message') or {}
         content = msg.get('content') or msg.get('reasoning_content') or ''
         print(f'HTTP {code}', file=sys.stderr)
         print(content)
-except urllib.error.HTTPError as e:
-    print(f'ERROR: HTTP Error {e.code}: {e.reason}', file=sys.stderr)
-    sys.exit(1)
-except Exception as e:
-    print(f'ERROR: {e}', file=sys.stderr)
-    sys.exit(1)
+        break
+    except urllib.error.HTTPError as e:
+        print(f'HTTP {e.code} (attempt {attempt}/4)', file=sys.stderr)
+        if e.code in (429, 502, 503, 504) and attempt < 4:
+            time.sleep(60 * attempt)
+            continue
+        print(f'ERROR: HTTP Error {e.code}: {e.reason}', file=sys.stderr)
+        sys.exit(1)
+    except Exception as e:
+        print(f'ERROR: {e}', file=sys.stderr)
+        sys.exit(1)
 " || rc=$?
 
     rm -f "$temp_file"
