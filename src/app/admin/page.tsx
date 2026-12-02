@@ -120,7 +120,7 @@ export default function AdminPage() {
           <h2 id="admin-internal-nav" className="text-lg font-semibold text-ink">
             Internal review pages
           </h2>
-<ul className="mt-2 list-disc space-y-2 pl-5 text-xs">
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-xs">
             <li><a href="/buyers/" className="text-accent underline-offset-4 hover:underline">Buyers note: synthetic demo pack, no price/uptime</a></li>
             <li><a href="/onboarding/" className="text-accent underline-offset-4 hover:underline">Onboarding walkthrough: ordered steps; scanner frozen (t835u)</a></li>
             <li><a href="/accessibility/" className="text-accent underline-offset-4 hover:underline">Accessibility: target, gaps, no WCAG AA claim</a></li>
