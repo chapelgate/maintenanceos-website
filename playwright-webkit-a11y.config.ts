@@ -16,6 +16,12 @@ export default defineConfig({
     screenshot: "only-on-failure",
     video: "retain-on-failure",
   },
+  webServer: {
+    command: "npx --yes serve@14.2.4 out -l 3000",
+    url: "http://localhost:3000",
+    reuseExistingServer: true,
+    timeout: 120000,
+  },
   projects: [
     {
       name: "chromium",
