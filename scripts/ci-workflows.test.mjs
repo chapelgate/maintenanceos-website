@@ -45,6 +45,9 @@ test("webkit and lighthouse do not download serve inside the ready wait", async 
     assert.doesNotMatch(text, /npx .*serve/);
     assert.match(text, /exit 1/);
   }
+  assert.match(lighthouse, /--throttling-method=provided/);
+  assert.match(lighthouse, /lighthouse@13\.6\.0/);
+  assert.doesNotMatch(lighthouse, /lighthouse@latest/);
   const tsconfig = JSON.parse(await readFile(new URL("tsconfig.json", root), "utf8"));
   assert.ok(tsconfig.exclude.includes("playwright-webkit-a11y.config.ts"));
 });
