@@ -26,7 +26,7 @@ test("webkit accessibility runs on the estate runner without hosted spend", () =
     workflow,
     /actions\/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02/,
   );
-  assert.match(workflow, /mcr\.microsoft\.com\/playwright:v1\.63\.0-noble/);
+  assert.match(workflow, /mcr\.microsoft\.com\/playwright:v1\.65\.1-noble@sha256:[0-9a-f]{64}/);
   assert.match(workflow, /docker run --rm --ipc=host --network=host/);
   assert.match(workflow, /--user "\$\(id -u\):\$\(id -g\)"/);
   assert.doesNotMatch(workflow, /ubuntu-latest/);
