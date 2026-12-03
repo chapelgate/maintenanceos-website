@@ -35,7 +35,7 @@ jobs:
       - name: Start local server and wait (fail-closed)
         run: |
           set -euo pipefail
-          nohup npx --yes serve@14.2.4 out -l 3000 > /tmp/webkit-serve.log 2>&1 &
+          nohup npx --yes serve@14.2.8 out -l 3000 > /tmp/webkit-serve.log 2>&1 &
           echo $! > /tmp/webkit-serve.pid
           for i in $(seq 1 90); do
             if curl -fsS http://localhost:3000/ >/dev/null; then
