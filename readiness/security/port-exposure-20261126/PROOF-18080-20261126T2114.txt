@@ -1,0 +1,10 @@
+== 20261126T2114
+ss:
+LISTEN 0      2048       127.0.0.1:18080      0.0.0.0:*    users:(("gunicorn",pid=2877619,fd=3),("gunicorn",pid=2877455,fd=3))                                                        
+LAN curl 192.168.1.141:18080:
+000
+curl exit 7 (refused)
+local curl 127.0.0.1:18080:
+302
+council-minutes-staging|Up 4 seconds
+council-minutes-staging-bak-cso-20261126T2114|Exited (0) 4 seconds ago
