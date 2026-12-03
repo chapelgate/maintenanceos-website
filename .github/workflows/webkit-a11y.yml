@@ -29,6 +29,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Playwright system dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y \
+            libevent-2.1-7t64 \
+            libgstreamer-plugins-bad1.0-0 \
+            libflite1 \
+            libavif16 \
+            gstreamer1.0-libav
+
       - name: Install Playwright browsers
         run: npx playwright install chromium webkit
 
