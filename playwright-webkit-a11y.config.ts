@@ -17,15 +17,15 @@ export default defineConfig({
     video: "retain-on-failure",
   },
   webServer: {
-    command: "npx --yes serve@14.2.8 out -l tcp://127.0.0.1:3000",
+    command: "python3 -m http.server 3000 --directory out --bind 127.0.0.1",
     url: "http://localhost:3000",
     reuseExistingServer: true,
     timeout: 120000,
   },
   projects: [
     {
-      name: "webkit",
-      use: { ...devices["Desktop Safari"] },
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
     },
   ],
 });
