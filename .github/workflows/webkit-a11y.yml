@@ -38,16 +38,17 @@ jobs:
       - name: Start local server and wait (fail-closed)
         run: |
           set -euo pipefail
-          nohup npx --yes serve@14.2.4 out -l 3000 > /tmp/webkit-serve.log 2>&1 &
+          test -d out || { echo "missing out/ static export"; exit 1; }
+          nohup python3 -m http.server 3000 --directory out --bind 127.0.0.1 > /tmp/webkit-serve.log 2>&1 &
           echo $! > /tmp/webkit-serve.pid
-          for i in $(seq 1 90); do
-            if curl -fsS http://localhost:3000/ >/dev/null; then
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ >/dev/null; then
               echo "Server is ready"
               exit 0
             fi
             sleep 1
           done
-          echo "Server failed to start within 90s"
+          echo "Server failed to start within 30s"
           cat /tmp/webkit-serve.log || true
           exit 1
 
