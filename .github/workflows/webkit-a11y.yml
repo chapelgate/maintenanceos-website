@@ -1,71 +1,77 @@
-name: WebKit Accessibility Checks
+<path>/home/andy/chapelgate/factory-tasks/cso-fix-maintenanceos-website-open-findings-20261121/repo/.github/workflows/webkit-a11y.yml</path>
+<type>file</type>
+<content>
+1: name: WebKit Accessibility Checks
+2: 
+3: on:
+4:   pull_request:
+5:   push:
+6:     branches:
+7:       - main
+8: 
+9: permissions:
+10:   contents: read
+11:   actions: write
+12: 
+13: jobs:
+14:   webkit-a11y:
+15:     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+16:     runs-on: [self-hosted, estate]
+17:     timeout-minutes: 25
+18:     steps:
+19:       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+20: 
+21:       - name: Fix git safe.directory
+22:         run: git config --global --add safe.directory "$PWD"
+23: 
+24:       - name: Setup Node.js
+25:         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+26:         with:
+27:           node-version: "20"
+28: 
+29:       - name: Install dependencies
+30:         run: npm ci
+31: 
+32:       - name: Build static export
+33:         run: npm run build
+34: 
+35:       - name: Start local server and wait (fail-closed)
+36:         run: |
+37:           set -euo pipefail
+38:           nohup npx --yes serve@14.2.8 out -l tcp://127.0.0.1:3000 > /tmp/webkit-serve.log 2>&1 &
+39:           echo $! > /tmp/webkit-serve.pid
+40:           for i in $(seq 1 90); do
+41:             if curl -fsS http://localhost:3000/ >/dev/null; then
+42:               echo "Server is ready"
+43:               exit 0
+44:             fi
+45:             sleep 1
+46:           done
+47:           echo "Server failed to start within 90s"
+48:           cat /tmp/webkit-serve.log || true
+49:           exit 1
+50: 
+51:       - name: Run WebKit accessibility tests
+52:         run: |
+53:           docker run --rm --ipc=host --network=host \
+54:             --user "$(id -u):$(id -g)" \
+55:             -v "$PWD:/work" -w /work \
+56:             mcr.microsoft.com/playwright:v1.63.0-noble \
+57:             npx playwright test tests/webkit-a11y/ --config playwright-webkit-a11y.config.ts
+58: 
+59:       - name: Stop local server
+60:         if: always()
+61:         run: |
+62:           if [ -f /tmp/webkit-serve.pid ]; then
+63:             kill "$(cat /tmp/webkit-serve.pid)" 2>/dev/null || true
+64:           fi
+65: 
+66:       - name: Upload HTML report
+67:         if: always()
+68:         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+69:         with:
+70:           name: webkit-a11y-report
+71:           path: playwright-report/
 
-on:
-  pull_request:
-  push:
-    branches:
-      - main
-
-permissions:
-  contents: read
-  actions: write
-
-jobs:
-  webkit-a11y:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, estate]
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-
-      - name: Fix git safe.directory
-        run: git config --global --add safe.directory "$PWD"
-
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: "20"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build static export
-        run: npm run build
-
-      - name: Start local server and wait (fail-closed)
-        run: |
-          set -euo pipefail
-          nohup npx --yes serve@14.2.8 out -l 3000 > /tmp/webkit-serve.log 2>&1 &
-          echo $! > /tmp/webkit-serve.pid
-          for i in $(seq 1 90); do
-            if curl -fsS http://localhost:3000/ >/dev/null; then
-              echo "Server is ready"
-              exit 0
-            fi
-            sleep 1
-          done
-          echo "Server failed to start within 90s"
-          cat /tmp/webkit-serve.log || true
-          exit 1
-
-      - name: Run WebKit accessibility tests
-        run: |
-          docker run --rm --ipc=host --network=host \
-            --user "$(id -u):$(id -g)" \
-            -v "$PWD:/work" -w /work \
-            mcr.microsoft.com/playwright:v1.63.0-noble \
-            npx playwright test tests/webkit-a11y/ --config playwright-webkit-a11y.config.ts
-
-      - name: Stop local server
-        if: always()
-        run: |
-          if [ -f /tmp/webkit-serve.pid ]; then
-            kill "$(cat /tmp/webkit-serve.pid)" 2>/dev/null || true
-          fi
-
-      - name: Upload HTML report
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: webkit-a11y-report
-          path: playwright-report/
+(End of file - total 71 lines)
+</content>

@@ -17,7 +17,7 @@ export default defineConfig({
     video: "retain-on-failure",
   },
   webServer: {
-    command: "npx --yes serve@14.2.8 out -l 3000",
+    command: "npx --yes serve@14.2.8 out -l tcp://127.0.0.1:3000",
     url: "http://localhost:3000",
     reuseExistingServer: true,
     timeout: 120000,
