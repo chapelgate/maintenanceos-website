@@ -14,7 +14,7 @@ const viewports = [
   { name: "Desktop Safari", width: 1280, height: 800 },
 ];
 
-test.use({ browserName: "chromium" });
+test.use({ browserName: "webkit" });
 
 test.describe("WebKit accessibility checks", () => {
   for (const pagePath of pages) {
