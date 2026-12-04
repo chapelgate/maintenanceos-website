@@ -9,7 +9,7 @@ Licence route: REUSE-WITH-ATTRIBUTION. MIT/Apache/BSD packages are recorded with
 ## Candidate identity
 
 - Source commit: `948825903bb5798214a6afb6e82d1b5d0ae4564b` (2026-11-25)
-- `package-lock.json` SHA-256: `9c85187e060f39b3f0335a97a3430a7653e8e6a1c486621804fadf059e95567e`
+- `package-lock.json` SHA-256: `4fbd51295d1a735396e15265bcc0f43bac7c1ec1d3a990af50e4f30696e9d9ef` (re-recorded after the cross-spawn 7.0.6 -> 7.1.0 security override, GHSA-ghv9-86vm-4v8m / MOSW-F100; no other lock entry changed)
 - lockfileVersion: 3
 - Root package: `maintenanceos-website` 0.1.0 (private)
 
@@ -254,7 +254,7 @@ Every package entry carries a `license` field; no entry is unlicensed/unknown by
 | 210 | node_modules/color-name | 1.1.4 | MIT | https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz | reuse |
 | 211 | node_modules/concat-map | 0.0.1 | MIT | https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz | reuse |
 | 212 | node_modules/convert-source-map | 2.0.0 | MIT | https://registry.npmjs.org/convert-source-map/-/convert-source-map-2.0.0.tgz | reuse |
-| 213 | node_modules/cross-spawn | 7.0.6 | MIT | https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz | reuse |
+| 213 | node_modules/cross-spawn | 7.1.0 | MIT | https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.0.tgz | reuse |
 | 214 | node_modules/cssstyle | 4.6.0 | MIT | https://registry.npmjs.org/cssstyle/-/cssstyle-4.6.0.tgz | reuse |
 | 215 | node_modules/csstype | 3.2.4 | MIT | https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz | reuse |
 | 216 | node_modules/damerau-levenshtein | 1.0.8 | BSD-2-Clause | https://registry.npmjs.org/damerau-levenshtein/-/damerau-levenshtein-1.0.8.tgz | reuse |
