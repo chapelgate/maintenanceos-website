@@ -97,7 +97,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         <div
           className="prose prose-sm max-w-none text-muted"
-          dangerouslySetInnerHTML={{ __html: htmlContent }}
+          dangerouslySetInnerHTML={{
+            __html: htmlContent, // nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml -- sanitised by DOMPurify in markdownToHtml()
+          }}
         />
 
         <section className="border-t border-border pt-8">
