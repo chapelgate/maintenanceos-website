@@ -27,9 +27,13 @@ jobs:
           node-version: "20"
 
       - name: Install dependencies
+        env:
+          NPM_CONFIG_CACHE: /tmp/npm-cache-${{ github.run_id }}
         run: npm ci
 
       - name: Build static export
+        env:
+          NPM_CONFIG_CACHE: /tmp/npm-cache-${{ github.run_id }}
         run: npm run build
 
       - name: Start local server and wait (fail-closed)
