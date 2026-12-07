@@ -118,6 +118,7 @@ test.describe('WebKit accessibility checks', () => {
       test(`axe a11y checks on ${pagePath} at ${viewport.name}`, async ({ page }) => {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
         await page.goto(`http://localhost:3000${pagePath}`);
+        await page.waitForLoadState('load');
         
         // Check for axe violations
         const accessibilityScanResults = await new AxeBuilder({ page })
