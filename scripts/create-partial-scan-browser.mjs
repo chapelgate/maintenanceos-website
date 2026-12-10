@@ -107,7 +107,7 @@ async function waitForServer() {
   const deadline = Date.now() + 20_000;
   while (Date.now() < deadline) {
     try {
-      const response = await fetch(`${origin}/create/`);
+      const response = await fetch(`${origin}/create/`); // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request -- dev-only partial-scan helper; origin is the local run origin, not shipped code
       if (response.ok) return;
     } catch {
       // Server is still starting.

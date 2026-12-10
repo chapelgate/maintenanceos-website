@@ -11,7 +11,7 @@ function read(rel) {
   return fs.readFileSync(path.join(ROOT, rel), "utf8");
 }
 
-const LOCK_HASH = "4fbd51295d1a735396e15265bcc0f43bac7c1ec1d3a990af50e4f30696e9d9ef";
+const LOCK_HASH = "b0e6d6026ee84bd1a7d8c3f35996706e0ca2a9c843f94b40a970c5b04e5eb9bf";
 const SOURCE_COMMIT = "948825903bb5798214a6afb6e82d1b5d0ae4564b";
 
 const REUSE_LICENCES = new Set(["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "0BSD"]);

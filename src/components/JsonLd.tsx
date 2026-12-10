@@ -11,7 +11,9 @@ export function JsonLd({ data }: JsonLdProps) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: json }}
+      dangerouslySetInnerHTML={{
+        __html: json, // nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml -- json sanitised by sanitizeJsonLd() (escapes <, U+2028/9)
+      }}
     />
   );
 }

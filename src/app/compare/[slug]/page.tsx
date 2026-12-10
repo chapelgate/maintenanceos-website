@@ -57,7 +57,7 @@ export default async function ComparePage({ params }: ComparePageProps) {
         <script
           dangerouslySetInnerHTML={{
             // correctUrl derives from the route slug: never interpolate raw.
-            __html: redirectScript(correctUrl),
+            __html: redirectScript(correctUrl), // nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml -- redirectScript() escapes via serializeForInlineScript
           }}
         />
         <noscript>
@@ -100,7 +100,9 @@ export default async function ComparePage({ params }: ComparePageProps) {
       <section className="mx-auto max-w-4xl space-y-12 px-4 py-12">
         <div
           className="prose prose-sm max-w-none text-muted"
-          dangerouslySetInnerHTML={{ __html: htmlContent }}
+          dangerouslySetInnerHTML={{
+            __html: htmlContent, // nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml -- sanitised by DOMPurify in markdownToHtml()
+          }}
         />
 
         <section aria-labelledby="sources" className="border-t border-border pt-8">

@@ -9,7 +9,7 @@ Licence route: REUSE-WITH-ATTRIBUTION. MIT/Apache/BSD packages are recorded with
 ## Candidate identity
 
 - Source commit: `948825903bb5798214a6afb6e82d1b5d0ae4564b` (2026-11-25)
-- `package-lock.json` SHA-256: `4fbd51295d1a735396e15265bcc0f43bac7c1ec1d3a990af50e4f30696e9d9ef` (re-recorded after the cross-spawn 7.0.6 -> 7.1.0 security override, GHSA-ghv9-86vm-4v8m / MOSW-F100; no other lock entry changed)
+- `package-lock.json` SHA-256: `b0e6d6026ee84bd1a7d8c3f35996706e0ca2a9c843f94b40a970c5b04e5eb9bf`
 - lockfileVersion: 3
 - Root package: `maintenanceos-website` 0.1.0 (private)
 
@@ -254,7 +254,7 @@ Every package entry carries a `license` field; no entry is unlicensed/unknown by
 | 210 | node_modules/color-name | 1.1.4 | MIT | https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz | reuse |
 | 211 | node_modules/concat-map | 0.0.1 | MIT | https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz | reuse |
 | 212 | node_modules/convert-source-map | 2.0.0 | MIT | https://registry.npmjs.org/convert-source-map/-/convert-source-map-2.0.0.tgz | reuse |
-| 213 | node_modules/cross-spawn | 7.1.0 | MIT | https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.0.tgz | reuse |
+| 213 | node_modules/cross-spawn | 7.1.2 | MIT | https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz | reuse |
 | 214 | node_modules/cssstyle | 4.6.0 | MIT | https://registry.npmjs.org/cssstyle/-/cssstyle-4.6.0.tgz | reuse |
 | 215 | node_modules/csstype | 3.2.4 | MIT | https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz | reuse |
 | 216 | node_modules/damerau-levenshtein | 1.0.8 | BSD-2-Clause | https://registry.npmjs.org/damerau-levenshtein/-/damerau-levenshtein-1.0.8.tgz | reuse |
@@ -434,7 +434,7 @@ Every package entry carries a `license` field; no entry is unlicensed/unknown by
 | 390 | node_modules/math-intrinsics | 1.1.0 | MIT | https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz | reuse |
 | 391 | node_modules/merge2 | 1.4.1 | MIT | https://registry.npmjs.org/merge2/-/merge2-1.4.1.tgz | reuse |
 | 392 | node_modules/micromatch | 4.0.8 | MIT | https://registry.npmjs.org/micromatch/-/micromatch-4.0.8.tgz | reuse |
-| 393 | node_modules/minimatch | 11.0.9 | BlueOak-1.0.0 | https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz | unresolved |
+| 393 | node_modules/minimatch | 11.0.10 | BlueOak-1.0.0 | https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz | unresolved |
 | 394 | node_modules/minimist | 1.2.8 | MIT | https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz | reuse |
 | 395 | node_modules/ms | 2.1.3 | MIT | https://registry.npmjs.org/ms/-/ms-2.1.3.tgz | reuse |
 | 396 | node_modules/nanoid | 3.3.20 | MIT | https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz | reuse |
