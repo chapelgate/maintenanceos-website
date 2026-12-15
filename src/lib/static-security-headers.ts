@@ -15,7 +15,7 @@
 
 export const REFERRER_POLICY = "strict-origin-when-cross-origin" as const;
 
-/** Desired HTTP response headers. Not emitted by App Platform static today. */
+/** Desired HTTP response headers. App Platform static cannot emit them; local/RC `npm start` (`scripts/static-export-serve.mjs`) does. */
 export const DESIRED_HTTP_HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": REFERRER_POLICY,
