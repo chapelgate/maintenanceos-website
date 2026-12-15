@@ -40,7 +40,10 @@ export function CookieConsentBanner() {
   if (!isVisible) return null;
 
   return (
-    <section aria-labelledby="cookie-consent-title" className="cookie-consent-banner fixed inset-x-0 bottom-0 z-50 border-t border-border bg-paper px-4 py-4 text-sm text-ink shadow-lg">
+    <section
+      aria-labelledby="cookie-consent-title"
+      className="cookie-consent-banner border-t border-border bg-surface px-4 py-4 text-sm text-ink shadow-sm"
+    >
       <div className="mx-auto max-w-3xl">
         <h2 id="cookie-consent-title" className="font-semibold text-ink">Cookie preferences</h2>
         <p className="mt-1 text-muted">

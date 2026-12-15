@@ -42,13 +42,13 @@ export default function RootLayout({
       >
         <DeferredWebsiteMeasurement />
         <SkipLink />
-        <DeferredCookieConsentBannerWrapper />
         <PreLaunchBanner />
         <SiteHeader />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
         <SiteFooter />
+        <DeferredCookieConsentBannerWrapper />
       </body>
     </html>
   );
