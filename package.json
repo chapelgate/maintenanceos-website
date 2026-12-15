@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "node scripts/write-release-marker.mjs && next build",
-    "start": "npx serve out",
+    "start": "node scripts/static-export-serve.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "seo:monitor": "node scripts/seo-live-monitor.mjs",
