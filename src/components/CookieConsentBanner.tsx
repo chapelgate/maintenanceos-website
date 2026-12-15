@@ -40,10 +40,14 @@ export function CookieConsentBanner() {
   if (!isVisible) return null;
 
   return (
-    <section aria-labelledby="cookie-consent-title" className="cookie-consent-banner fixed inset-x-0 bottom-0 z-50 border-t border-border bg-paper px-4 py-4 text-sm text-ink shadow-lg">
+    <section
+      aria-labelledby="cookie-consent-title"
+      className="cookie-consent-banner border-b border-border px-4 py-4 text-sm shadow-sm"
+      style={{ backgroundColor: "#ffffff", color: "#0f172a" }}
+    >
       <div className="mx-auto max-w-3xl">
-        <h2 id="cookie-consent-title" className="font-semibold text-ink">Cookie preferences</h2>
-        <p className="mt-1 text-muted">
+        <h2 id="cookie-consent-title" className="font-semibold" style={{ color: "#0f172a" }}>Cookie preferences</h2>
+        <p className="mt-1" style={{ color: "#0f172a" }}>
           This pre-launch site currently uses cookieless operational measurement and no analytics or marketing cookies. We store only your choice in this browser so the notice stays dismissed. Optional categories remain off unless you accept them.
         </p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">

@@ -406,8 +406,31 @@ summary:focus-visible {
 
 .feature-status-chip--under-test {
   border: 1px solid var(--color-warn);
-  background: var(--color-paper);
-  color: var(--color-warn);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.feature-status-mark {
+  display: inline-block;
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+}
+
+.feature-status-mark--verified {
+  background: var(--color-accent);
+}
+
+.feature-status-mark--preview {
+  background: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-warn);
+}
+
+.cookie-consent-banner {
+  background-color: #ffffff;
+  color: #0f172a;
+  isolation: isolate;
 }
 
 /* Compact home role chips — scan only, no new claims. */
