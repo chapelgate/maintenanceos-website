@@ -1,6 +1,23 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+async function openSettled(page, pagePath) {
+  await page.goto(`http://localhost:3000${pagePath}`, { waitUntil: 'load' });
+  let refreshing = 0;
+  try {
+    refreshing = await page.locator('meta[http-equiv="refresh"]').count();
+  } catch (error) {
+    if (!/Execution context was destroyed|navigation/i.test(String(error))) throw error;
+    await page.waitForLoadState('load');
+    return;
+  }
+  if (refreshing > 0) {
+    const from = new URL(page.url()).pathname;
+    await page.waitForURL((url) => url.pathname !== from, { timeout: 15000 });
+    await page.waitForLoadState('load');
+  }
+}
+
 test.use({ browserName: 'webkit' });
 
 const pages = [
@@ -117,8 +134,7 @@ test.describe('WebKit accessibility checks', () => {
     for (const viewport of viewports) {
       test(`axe a11y checks on ${pagePath} at ${viewport.name}`, async ({ page }) => {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
-        await page.goto(`http://localhost:3000${pagePath}`);
-        await page.waitForLoadState('load');
+        await openSettled(page, pagePath);
         
         // Check for axe violations
         const accessibilityScanResults = await new AxeBuilder({ page })
@@ -135,10 +151,7 @@ test.describe('WebKit accessibility checks', () => {
 
       test(`focus and menu checks on ${pagePath} at ${viewport.name}`, async ({ page }) => {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
-        await page.goto(`http://localhost:3000${pagePath}`);
-        
-        // Wait for page to load
-        await page.waitForLoadState('load');
+        await openSettled(page, pagePath);
         
         // Find a visible header summary (the menu trigger)
         const summaryLocator = page.locator('header details > summary').filter({ visible: true });
@@ -172,8 +185,7 @@ test.describe('WebKit accessibility checks', () => {
          }
          
          // Reload the page to start tab navigation from the top of a fresh page
-         await page.goto(`http://localhost:3000${pagePath}`);
-         await page.waitForLoadState('load');
+         await openSettled(page, pagePath);
          
          // Tab through the page and check focus visibility
         // We'll tab 50 times or until we have no more focusable elements
