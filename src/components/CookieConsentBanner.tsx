@@ -42,12 +42,11 @@ export function CookieConsentBanner() {
   return (
     <section
       aria-labelledby="cookie-consent-title"
-      className="cookie-consent-banner border-b border-border px-4 py-4 text-sm shadow-sm"
-      style={{ backgroundColor: "#ffffff", color: "#0f172a" }}
+      className="cookie-consent-banner border-t border-border bg-surface px-4 py-4 text-sm text-ink shadow-sm"
     >
       <div className="mx-auto max-w-3xl">
-        <h2 id="cookie-consent-title" className="font-semibold" style={{ color: "#0f172a" }}>Cookie preferences</h2>
-        <p className="mt-1" style={{ color: "#0f172a" }}>
+        <h2 id="cookie-consent-title" className="font-semibold text-ink">Cookie preferences</h2>
+        <p className="mt-1 text-muted">
           This pre-launch site currently uses cookieless operational measurement and no analytics or marketing cookies. We store only your choice in this browser so the notice stays dismissed. Optional categories remain off unless you accept them.
         </p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">

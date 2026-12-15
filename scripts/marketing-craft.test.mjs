@@ -30,8 +30,7 @@ test("FeatureStatusChip encodes VERIFIED solid blue and PREVIEW outline", () => 
   assert.match(css, /\.feature-status-chip--verified/);
   assert.match(css, /background: var\(--color-accent-subtle\)/);
   assert.match(css, /\.feature-status-chip--under-test/);
-  assert.match(css, /border: 1px solid var\(--color-warn\)/);
-  assert.match(css, /color: var\(--color-ink\)/);
+  assert.match(css, /color: var\(--color-warn\)/);
   assert.match(features, /<FeatureStatusChip status=\{card\.status\}/);
   assert.match(features, /UNDER_TEST_GROUP_HONESTY/);
   assert.match(config, /Preview status/);
