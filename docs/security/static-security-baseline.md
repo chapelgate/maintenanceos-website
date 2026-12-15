@@ -36,6 +36,17 @@ These need HTTP response headers. App Platform static cannot emit them today. Th
 
 Do **not** add `public/_headers` (not applied; would be a public file) or `headers()` in `next.config.ts` (incompatible with `output: 'export'`). Do **not** apply a new App Spec from git — that can overwrite the existing UI app.
 
+## Local / RC serve (HTTP headers present)
+
+For ZAP and other RC scanners that inspect response headers, serve `out/` with:
+
+```bash
+npm start
+# or: node scripts/static-export-serve.mjs --port <free> --host 127.0.0.1
+```
+
+That process binds `127.0.0.1` only and emits `Content-Security-Policy` (including `frame-ancestors 'none'`), `X-Frame-Options: DENY`, and the other `DESIRED_HTTP_HEADERS`. It does **not** change App Platform production headers.
+
 ## Verify after a DigitalOcean rebuild
 
 1. View source on `/` and `/create/`: CSP `http-equiv` meta and `name="referrer"` are present.
