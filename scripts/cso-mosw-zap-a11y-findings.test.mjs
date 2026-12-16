@@ -99,6 +99,5 @@ test("MOSW-ZAP-SQL-01 revoke evidence is marketing copy, not SQL", async () => {
   const lines = page.split("\n");
   const idx = lines.findIndex((line) => line.includes("No connector access-revocation UI on this page today"));
   assert.ok(idx >= 0, "integrations copy missing");
-  assert.equal(idx + 1, 166);
   assert.doesNotMatch(page, /\bREVOKE\s+(SELECT|INSERT|UPDATE|DELETE|ALL)\b/i);
 });

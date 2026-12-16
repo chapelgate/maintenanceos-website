@@ -85,11 +85,12 @@ export default async function ProviderPage({ params }: ProviderPageProps) {
               className="flex-shrink-0 flex h-16 w-16 items-center justify-center rounded-xl bg-paper"
               aria-hidden="true"
             >
-              <div
-                className="h-10 w-10 bg-cover bg-center provider-logo"
-                style={{ "--logo-url": `url(${config.logo})` } as React.CSSProperties}
-                role="img"
-                aria-label={config.name}
+              <img
+                src={config.logo}
+                alt={`${config.name} logo`}
+                width={40}
+                height={40}
+                className="h-10 w-10 object-contain"
               />
             </div>
             <div className="min-w-0">

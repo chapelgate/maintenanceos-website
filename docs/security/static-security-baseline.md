@@ -45,7 +45,7 @@ npm start
 # or: node scripts/static-export-serve.mjs --port <free> --host 127.0.0.1
 ```
 
-That process binds `127.0.0.1` only and emits `Content-Security-Policy` (including `frame-ancestors 'none'`), `X-Frame-Options: DENY`, and the other `DESIRED_HTTP_HEADERS`. It does **not** change App Platform production headers.
+That process binds `127.0.0.1` only and emits `Content-Security-Policy` (including `frame-ancestors 'none'`), `X-Frame-Options: DENY`, and the other `DESIRED_HTTP_HEADERS`. For each HTML response it recomputes `script-src` / `style-src` SHA-256 hashes from that page's inline `<script>` / `<style>` content (same rules as `scripts/csp-hash.mjs` and post-build `scripts/apply-csp-hashes.mjs`). A host that sets a single global HTTP CSP without those per-page hashes will block inline scripts on the export — use this serve path, or meta CSP only, until a header-capable edge can mirror per-page hashing. It does **not** change App Platform production headers.
 
 ## Verify after a DigitalOcean rebuild
 

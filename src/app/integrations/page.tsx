@@ -38,11 +38,12 @@ function ProviderCard({
             className="flex-shrink-0 flex h-12 w-12 items-center justify-center rounded-lg bg-paper"
             aria-hidden="true"
           >
-            <div
-              className="h-8 w-8 bg-cover bg-center provider-logo"
-              style={{ "--logo-url": `url(${provider.logo})` } as React.CSSProperties}
-              role="img"
-              aria-label={provider.name}
+            <img
+              src={provider.logo}
+              alt={`${provider.name} logo`}
+              width={32}
+              height={32}
+              className="h-8 w-8 object-contain"
             />
           </div>
         <div className="flex-1 min-w-0">

@@ -33,8 +33,7 @@ function TierCard({ tier, index }: { tier: { id: string; name: string; priceLabe
       <div
         className={`relative rounded-[var(--mos-radius-lg)] border border-border bg-surface p-6 space-y-4 flex flex-col ${
           isPopular ? "ring-2 ring-accent" : ""
-        } tier-card-anim`}
-        style={{ "--anim-delay": `${index * 100}ms` } as React.CSSProperties}
+        } tier-card-anim tier-card-anim--${index}`}
       >
       {isPopular && (
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center rounded-full bg-accent px-3 py-1 text-xs font-semibold text-on-accent">

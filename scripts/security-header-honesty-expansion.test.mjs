@@ -88,6 +88,16 @@ test("security page documents X-Frame-Options and frame-ancestors as unresolved"
   assert.match(page, /not claimed as resolved|current static host|hosting limitation|ignored in HTML meta/);
 });
 
+test("exported HTML has zero style= attributes (CSP blocks inline style attrs)", () => {
+  const pages = getAllHtmlPages();
+  assert.ok(pages.length > 0, "out/ must exist; run npm run build first");
+  for (const page of pages) {
+    const rel = relPath(page);
+    const html = fs.readFileSync(page, "utf8");
+    assert.doesNotMatch(html, /\sstyle="/i, `${rel} contains style= attribute`);
+  }
+});
+
 // New: no X-Frame-Options meta tag in exported HTML
 test("no X-Frame-Options meta tag in exported HTML", () => {
   const pages = getAllHtmlPages();

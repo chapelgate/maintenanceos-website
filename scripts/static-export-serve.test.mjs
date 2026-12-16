@@ -63,11 +63,17 @@ test("listenStaticExport serves CSP and XFO on 127.0.0.1", async () => {
       path.join(dir, "dashboard", "index.html"),
       "<!doctype html><title>dash</title>",
     );
-    const { server, host, port } = await listenStaticExport({
-      root: dir,
-      host: "127.0.0.1",
-      port: 0,
+    await writeFile(
+      path.join(dir, "index.html"),
+      `<!doctype html><html><head></head><body>root</body></html>`,
+    );
+    const server = createStaticExportServer({ root: dir });
+    const host = "127.0.0.1";
+    await new Promise((resolve, reject) => {
+      server.once("error", reject);
+      server.listen(0, host, resolve);
     });
+    const port = server.address().port;
     try {
       assert.equal(host, "127.0.0.1");
       const home = await fetch(`http://127.0.0.1:${port}/`);
@@ -81,6 +87,44 @@ test("listenStaticExport serves CSP and XFO on 127.0.0.1", async () => {
       assert.equal(dash.status, 200);
       assert.equal(dash.headers.get("x-frame-options"), "DENY");
       assert.ok(resolveExportFile(dir, "/dashboard/"));
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("production HTTP CSP header includes per-page sha256 hashes on HTML routes", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "mos-csp-per-page-"));
+  try {
+    await mkdir(path.join(dir, "a"), { recursive: true });
+    await mkdir(path.join(dir, "b"), { recursive: true });
+    await writeFile(
+      path.join(dir, "index.html"),
+      "<!doctype html><html><head></head><body><p>root</p></body></html>",
+    );
+    await writeFile(
+      path.join(dir, "a", "index.html"),
+      `<!doctype html><html><head></head><body><script>window.__A__=1;</script></body></html>`,
+    );
+    await writeFile(
+      path.join(dir, "b", "index.html"),
+      `<!doctype html><html><head></head><body><script>window.__B__=2;</script></body></html>`,
+    );
+    const { server, host, port } = await listenStaticExport({
+      root: dir,
+      host: "127.0.0.1",
+      port: 0,
+    });
+    try {
+      const resA = await fetch(`http://${host}:${port}/a/`);
+      const resB = await fetch(`http://${host}:${port}/b/`);
+      const cspA = resA.headers.get("content-security-policy") || "";
+      const cspB = resB.headers.get("content-security-policy") || "";
+      assert.match(cspA, /'sha256-[A-Za-z0-9+/=]+'/);
+      assert.match(cspB, /'sha256-[A-Za-z0-9+/=]+'/);
+      assert.notEqual(cspA, cspB);
     } finally {
       await new Promise((resolve) => server.close(resolve));
     }
