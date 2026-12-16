@@ -30,12 +30,12 @@ const notSoldAsLive = [
 function TierCard({ tier, index }: { tier: { id: string; name: string; priceLabel: string; blurb: string; features: string[]; cta: { href: string; label: string } }; index: number }) {
   const isPopular = tier.id === "professional";
   return (
-    <div
-      className={`relative rounded-[var(--mos-radius-lg)] border border-border bg-surface p-6 space-y-4 flex flex-col ${
-        isPopular ? "ring-2 ring-accent" : ""
-      }`}
-      style={{ animationDelay: `${index * 100}ms` }}
-    >
+      <div
+        className={`relative rounded-[var(--mos-radius-lg)] border border-border bg-surface p-6 space-y-4 flex flex-col ${
+          isPopular ? "ring-2 ring-accent" : ""
+        } tier-card-anim`}
+        style={{ "--anim-delay": `${index * 100}ms` } as React.CSSProperties}
+      >
       {isPopular && (
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center rounded-full bg-accent px-3 py-1 text-xs font-semibold text-on-accent">
           Most popular

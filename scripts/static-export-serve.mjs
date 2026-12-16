@@ -12,6 +12,11 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import {
+  applyMetaCsp,
+  collectInlineHashes,
+  contentSecurityPolicyHttp,
+} from "./csp-hash.mjs";
 
 export const DEFAULT_HOST = "127.0.0.1";
 export const DEFAULT_PORT = 4173;
@@ -24,20 +29,7 @@ export const STATIC_EXPORT_SECURITY_HEADERS = {
   "X-Frame-Options": "DENY",
   "Permissions-Policy":
     "camera=(), microphone=(), geolocation=(), payment=()",
-  "Content-Security-Policy": [
-    "default-src 'self'",
-    "script-src 'self' 'unsafe-inline'",
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data:",
-    "media-src 'self'",
-    "font-src 'self'",
-    "connect-src 'self' https: http://127.0.0.1:* http://localhost:*",
-    "form-action 'self' https:",
-    "base-uri 'self'",
-    "frame-src 'none'",
-    "object-src 'none'",
-    "frame-ancestors 'none'",
-  ].join("; "),
+  "Content-Security-Policy": contentSecurityPolicyHttp(),
 };
 
 const MIME = {
@@ -84,6 +76,22 @@ export function contentTypeFor(filePath) {
   return MIME[path.extname(filePath).toLowerCase()] || "application/octet-stream";
 }
 
+function htmlAwarePayload(filePath, fallback) {
+  const isHtml = Boolean(filePath && filePath.toLowerCase().endsWith(".html"));
+  let body = fallback;
+  let csp = STATIC_EXPORT_SECURITY_HEADERS["Content-Security-Policy"];
+  if (filePath && fs.existsSync(filePath)) {
+    body = fs.readFileSync(filePath);
+    if (isHtml) {
+      const html = body.toString("utf8");
+      const hashes = collectInlineHashes(html);
+      csp = contentSecurityPolicyHttp(hashes);
+      body = Buffer.from(applyMetaCsp(html, hashes), "utf8");
+    }
+  }
+  return { body, csp, isHtml };
+}
+
 export function createStaticExportServer(options = {}) {
   const root = path.resolve(options.root || DEFAULT_ROOT);
   const server = http.createServer((req, res) => {
@@ -91,23 +99,27 @@ export function createStaticExportServer(options = {}) {
     const file = resolveExportFile(root, pathname);
     if (!file) {
       const notFound = path.join(root, "404.html");
-      const body = fs.existsSync(notFound)
-        ? fs.readFileSync(notFound)
-        : Buffer.from("not found");
+      const payload = htmlAwarePayload(
+        fs.existsSync(notFound) ? notFound : null,
+        Buffer.from("not found"),
+      );
       res.writeHead(404, {
         "content-type": "text/html; charset=utf-8",
         "cache-control": "no-store",
         ...STATIC_EXPORT_SECURITY_HEADERS,
+        "Content-Security-Policy": payload.csp,
       });
-      res.end(body);
+      res.end(payload.body);
       return;
     }
+    const payload = htmlAwarePayload(file, Buffer.from(""));
     res.writeHead(200, {
       "content-type": contentTypeFor(file),
       "cache-control": "no-store",
       ...STATIC_EXPORT_SECURITY_HEADERS,
+      "Content-Security-Policy": payload.csp,
     });
-    res.end(fs.readFileSync(file));
+    res.end(payload.body);
   });
   return server;
 }

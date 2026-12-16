@@ -34,17 +34,17 @@ function ProviderCard({
   return (
     <article className="relative rounded-[var(--mos-radius-lg)] border border-border bg-surface p-5 space-y-4 transition-shadow hover:shadow-lg">
       <div className="flex items-start gap-4">
-        <div
-          className="flex-shrink-0 flex h-12 w-12 items-center justify-center rounded-lg bg-paper"
-          aria-hidden="true"
-        >
           <div
-            className="h-8 w-8 bg-cover bg-center"
-            style={{ backgroundImage: `url(${provider.logo})` }}
-            role="img"
-            aria-label={provider.name}
-          />
-        </div>
+            className="flex-shrink-0 flex h-12 w-12 items-center justify-center rounded-lg bg-paper"
+            aria-hidden="true"
+          >
+            <div
+              className="h-8 w-8 bg-cover bg-center provider-logo"
+              style={{ "--logo-url": `url(${provider.logo})` } as React.CSSProperties}
+              role="img"
+              aria-label={provider.name}
+            />
+          </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-lg font-semibold text-ink truncate">{provider.name}</h3>
@@ -163,7 +163,7 @@ export default function IntegrationsPage() {
           <ul className="space-y-3 text-sm text-muted list-disc list-inside">
             <li>Planned design: short-lived tokens held server-side when a connector ships — not live on this static site</li>
             <li>Planned design: minimal scopes only for each integration</li>
-            <li>No revoke control on this page today — connectors are coming soon</li>
+            <li>No connector access-revocation UI on this page today — connectors are coming soon</li>
             <li>No AES-256-GCM or other crypto claim is proved by this marketing page</li>
           </ul>
         </section>

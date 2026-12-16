@@ -26,22 +26,40 @@ export const DESIRED_HTTP_HEADERS = {
 
 type CspEnv = string | undefined;
 
+export type CspHashes = {
+  scriptHashes?: readonly string[];
+  styleHashes?: readonly string[];
+};
+
 function isDevelopment(nodeEnv: CspEnv): boolean {
   return nodeEnv === "development";
 }
 
+function quotedHashes(hashes: readonly string[] | undefined): string {
+  return (hashes ?? []).filter(Boolean).join(" ");
+}
+
 /**
  * Enforcing CSP for the static funnel.
- * `'unsafe-inline'` is required for next/font style tags, JSON-LD, and the
- * header Escape script. Production omits `'unsafe-eval'`. `https:` connect/form
+ * Production uses `'self'` plus SHA-256 hashes of inline scripts/styles
+ * (applied after export by scripts/apply-csp-hashes.mjs). Development keeps
+ * `'unsafe-inline'` / `'unsafe-eval'` for next dev. `https:` connect/form
  * covers hosted companions and NEXT_PUBLIC_FORM_ENDPOINT without pinning hosts.
  * Loopback is for local e2e only. `frame-ancestors` is omitted here — it is
  * ignored in meta CSP and belongs on DESIRED_HTTP_HEADERS / HTTP_CSP.
  */
-export function contentSecurityPolicy(nodeEnv: CspEnv = process.env.NODE_ENV): string {
+export function contentSecurityPolicy(
+  nodeEnv: CspEnv = process.env.NODE_ENV,
+  hashes: CspHashes = {},
+): string {
+  const scriptHashes = quotedHashes(hashes.scriptHashes);
+  const styleHashes = quotedHashes(hashes.styleHashes);
   const scriptSrc = isDevelopment(nodeEnv)
     ? "'self' 'unsafe-inline' 'unsafe-eval'"
-    : "'self' 'unsafe-inline'";
+    : ["'self'", scriptHashes].filter(Boolean).join(" ");
+  const styleSrc = isDevelopment(nodeEnv)
+    ? "'self' 'unsafe-inline'"
+    : ["'self'", styleHashes].filter(Boolean).join(" ");
   const connectSrc = isDevelopment(nodeEnv)
     ? "'self' https: http://127.0.0.1:* http://localhost:* ws: wss:"
     : "'self' https: http://127.0.0.1:* http://localhost:*";
@@ -49,7 +67,7 @@ export function contentSecurityPolicy(nodeEnv: CspEnv = process.env.NODE_ENV): s
   return [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
-    "style-src 'self' 'unsafe-inline'",
+    `style-src ${styleSrc}`,
     "img-src 'self' data:",
     "media-src 'self'",
     "font-src 'self'",

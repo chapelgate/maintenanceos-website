@@ -86,8 +86,8 @@ export default async function ProviderPage({ params }: ProviderPageProps) {
               aria-hidden="true"
             >
               <div
-                className="h-10 w-10 bg-cover bg-center"
-                style={{ backgroundImage: `url(${config.logo})` }}
+                className="h-10 w-10 bg-cover bg-center provider-logo"
+                style={{ "--logo-url": `url(${config.logo})` } as React.CSSProperties}
                 role="img"
                 aria-label={config.name}
               />
