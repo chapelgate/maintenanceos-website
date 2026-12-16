@@ -8,7 +8,7 @@ Chapelgate commits to delivering maintenanceos-website as a reliable, auditable 
 
 - **Council-governed changes**: All production changes require dual-council review (Council A + Council B) with explicit GO verdict at exact commit hash
 - **Evidence-first engineering**: Every feature ships with verifiable evidence (test results, security scans, performance benchmarks) recorded in `/out/` directories
-- **Continuous compliance**: ISO 9001 clauses 4–10 mapped to living artefacts in `docs/quality/`, `readiness/`, and CI gates
+- **Continuous alignment (shadow QMS only; no certification claimed)**: ISO 9001 clauses 4–10 mapped to living artefacts in `docs/quality/`, `readiness/`, and CI gates
 - **Failure transparency**: All defects logged in `/root/jobs-work/readiness/FAILURE-LOG.md` with date, build, task, actual vs expected — no silent failures
 - **No certification claims**: Shadow QMS documents operational reality; certification audit remains PARKED (Andy-only spend decision)
 

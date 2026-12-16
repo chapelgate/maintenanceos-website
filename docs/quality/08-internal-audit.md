@@ -4,7 +4,7 @@
 
 ### 9.2.1 Audit Programme
 Chapelgate maintains an internal audit programme to determine whether the QMS:
-- Conforms to ISO 9001:2015 requirements and Chapelgate's own QMS requirements
+- Meets audit criteria: ISO 9001:2015 requirements and Chapelgate shadow QMS requirements (no certification claimed; certification audit PARKED) — mapping/alignment only, not certified conformity
 - Is effectively implemented and maintained
 
 #### Audit Schedule
