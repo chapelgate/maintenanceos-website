@@ -12,8 +12,10 @@ test("production CSP allows the static funnel without unsafe-eval or third-party
   const csp = contentSecurityPolicy("production");
   assert.equal(csp, CONTENT_SECURITY_POLICY);
   assert.match(csp, /default-src 'self'/);
-  assert.match(csp, /script-src 'self' 'unsafe-inline'/);
-  assert.match(csp, /style-src 'self' 'unsafe-inline'/);
+  assert.match(csp, /script-src 'self'/);
+  assert.doesNotMatch(csp, /script-src[^;]*'unsafe-inline'/);
+  assert.match(csp, /style-src 'self'/);
+  assert.doesNotMatch(csp, /style-src[^;]*'unsafe-inline'/);
   assert.match(csp, /font-src 'self'/);
   assert.match(csp, /img-src 'self' data:/);
   assert.match(csp, /media-src 'self'/);

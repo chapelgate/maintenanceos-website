@@ -88,6 +88,16 @@ test("security page documents X-Frame-Options and frame-ancestors as unresolved"
   assert.match(page, /not claimed as resolved|current static host|hosting limitation|ignored in HTML meta/);
 });
 
+test("exported HTML has zero style= attributes (CSP blocks inline style attrs)", () => {
+  const pages = getAllHtmlPages();
+  assert.ok(pages.length > 0, "out/ must exist; run npm run build first");
+  for (const page of pages) {
+    const rel = relPath(page);
+    const html = fs.readFileSync(page, "utf8");
+    assert.doesNotMatch(html, /\sstyle="/i, `${rel} contains style= attribute`);
+  }
+});
+
 // New: no X-Frame-Options meta tag in exported HTML
 test("no X-Frame-Options meta tag in exported HTML", () => {
   const pages = getAllHtmlPages();
@@ -99,7 +109,13 @@ test("no X-Frame-Options meta tag in exported HTML", () => {
   }
 });
 
-// New: meta CSP structure consistency across pages
+function normalizeCspSkeleton(policy) {
+  return policy
+    .replace(/'sha256-[^']+'/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 test("meta CSP structure consistent across all exported pages", () => {
   const pages = getAllHtmlPages();
   const cspPolicies = new Set();
@@ -107,11 +123,13 @@ test("meta CSP structure consistent across all exported pages", () => {
     const rel = relPath(page);
     const html = fs.readFileSync(page, "utf8");
     const cspMatch = html.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/);
-    if (cspMatch) {
-      cspPolicies.add(cspMatch[1]);
-    }
+    assert.ok(cspMatch, `${rel} missing CSP meta`);
+    const policy = cspMatch[1];
+    assert.doesNotMatch(policy, /'unsafe-inline'/, `${rel} CSP must not use unsafe-inline`);
+    assert.doesNotMatch(policy, /'unsafe-eval'/, `${rel} CSP must not use unsafe-eval`);
+    cspPolicies.add(normalizeCspSkeleton(policy));
   }
-  assert.ok(cspPolicies.size <= 2, `CSP policies vary across pages: ${cspPolicies.size} unique policies`);
+  assert.ok(cspPolicies.size <= 1, `CSP directive skeleton varies across pages: ${cspPolicies.size} unique`);
 });
 
 // New: health artifact cross-validates with release + status markers

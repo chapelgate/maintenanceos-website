@@ -95,7 +95,9 @@ test("exported HTML carries CSP http-equiv and referrer when out/ exists", () =>
     const html = read(rel);
     assert.match(html, /http-equiv="Content-Security-Policy"/);
     assert.match(html, /script-src/);
-    assert.match(html, /unsafe-inline/);
+    assert.doesNotMatch(html, /script-src[^;"]*'unsafe-inline'/);
+    assert.doesNotMatch(html, /style-src[^;"]*'unsafe-inline'/);
+    assert.match(html, /sha256-/);
     assert.doesNotMatch(html, /unsafe-eval/);
     assert.match(html, /name="referrer" content="strict-origin-when-cross-origin"/);
   }

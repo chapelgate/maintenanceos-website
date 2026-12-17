@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "node scripts/write-release-marker.mjs && next build",
+    "build": "node scripts/write-release-marker.mjs && next build && node scripts/apply-csp-hashes.mjs",
     "start": "node scripts/static-export-serve.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

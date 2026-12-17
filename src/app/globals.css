@@ -427,6 +427,28 @@ summary:focus-visible {
   background: var(--color-surface);
 }
 
+.tier-card-anim {
+  animation: tier-card-fade-in 0.6s ease-out both;
+}
+
+.tier-card-anim--0 { animation-delay: 0ms; }
+.tier-card-anim--1 { animation-delay: 100ms; }
+.tier-card-anim--2 { animation-delay: 200ms; }
+.tier-card-anim--3 { animation-delay: 300ms; }
+.tier-card-anim--4 { animation-delay: 400ms; }
+.tier-card-anim--5 { animation-delay: 500ms; }
+
+@keyframes tier-card-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .cookie-consent-banner {
   background-color: var(--color-surface);
   color: var(--color-ink);
