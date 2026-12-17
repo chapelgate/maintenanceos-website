@@ -65,3 +65,60 @@ test("seed file fixture fails scan when present", () => {
   const hits = scanFile(fixture);
   assert.ok(hits.length > 0, "seed fixture must trigger at least one banned claim");
 });
+
+const WSO_HIT_FIXTURES = [
+  {
+    file: "fixtures/live-banned-claims/hit-01-regulations-published-price.mdx",
+    label: "published price",
+  },
+  {
+    file: "fixtures/live-banned-claims/hit-02-landscape-published-price.mdx",
+    label: "published price",
+  },
+  {
+    file: "fixtures/live-banned-claims/hit-03-safety-latches-published-price.mdx",
+    label: "published price",
+  },
+  {
+    file: "fixtures/live-banned-claims/hit-04-answerconnect-testimonial.mdx",
+    label: "testimonial/metric",
+  },
+  {
+    file: "fixtures/live-banned-claims/hit-05-fasthosts-iso.mdx",
+    label: "iso certified",
+  },
+  {
+    file: "fixtures/live-banned-claims/hit-06-fasthosts-published-price.mdx",
+    label: "published price",
+  },
+  {
+    file: "fixtures/live-banned-claims/hit-07-phena-published-price.mdx",
+    label: "published price",
+  },
+  {
+    file: "fixtures/live-banned-claims/hit-08-terms-published-price.mdx",
+    label: "published price",
+  },
+];
+
+for (const { file, label } of WSO_HIT_FIXTURES) {
+  test(`WSO HIT fixture flags ${label}: ${path.basename(file)}`, () => {
+    const full = path.join(ROOT, file);
+    assert.ok(fs.existsSync(full), `missing fixture ${file}`);
+    const hits = scanFile(full);
+    assert.ok(
+      hits.some((h) => h.label === label),
+      `expected ${label} hit in ${file}, got ${JSON.stringify(hits)}`,
+    );
+  });
+}
+
+test("plain competitor names on their own are not flagged", () => {
+  for (const name of ["Fasthosts", "Phena", "AnswerConnect", "Fixflo"]) {
+    assert.equal(
+      scanTextForClaims(name).length,
+      0,
+      `competitor name alone should not hit: ${name}`,
+    );
+  }
+});
