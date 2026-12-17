@@ -39,6 +39,7 @@
   "exclude": [
     "node_modules",
     "**/*.test.ts",
+    "playwright-webkit-a11y.config.ts",
     "packages"
   ]
 }

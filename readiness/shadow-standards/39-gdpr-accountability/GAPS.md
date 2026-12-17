@@ -1,16 +1,29 @@
 # 39-gdpr-accountability — Gaps
 
-- **Gap**: All 13 DPIA drafts in compliance/dpia/ are "DRAFT — NOT SIGNED OFF" — need DPO/legal sign-off
-- **Gap**: No consolidated ROPA per product (Art 30) — records of processing activities need gathering from product repos
-- **Gap**: No unified retention schedule across 13 products
-- **Gap**: SAR/breach processes need standalone documentation verification
-- **Gap**: International transfers map incomplete (SCCs / adequacy decisions)
-- **Gap**: Processor/sub-processor list not consolidated across products
-- **Gap**: ICO fee payment PARKED (requires Andy spend decision)
-- **Gap**: Lawful basis determination per product PARKED
+Each gap maps to a control in SHADOW-TEMPLATE.md. "Free fix" means doable in code or docs with no spend, signing or legal sign-off. Anything needing DPO, legal or Andy's decision is in PARKED-ITEMS.md.
 
-- **Free fix**: Collect existing ROPA documentation from product repos; update DPIA drafts with missing fields; compile international transfers map from architecture docs
-- **Free fix**: Document SAR process (≤30 days) and breach notification (≤72 hours) from existing incident records
-- **Free fix**: Update PARKED-ITEMS.md with current status of each gap
+## Closed as DRAFT this cycle (still PARTIAL until sign-off)
+- G1 / C3: drafts/ROPA-CONTROLLER-DRAFT.md
+- G2 / C4: drafts/LAWFUL-BASIS-CANDIDATES-DRAFT.md (controller choice PARKED)
+- G3 / C5: drafts/SPECIAL-CATEGORY-CHECKLIST-DRAFT.md (Art 9 condition PARKED)
+- G5 / C10–C11: drafts/BREACH-PROCEDURE-DRAFT.md (legal review PARKED)
+- G6 / C12: drafts/SAR-PROCEDURE-DRAFT.md (legal review PARKED)
+- G7 / C13: drafts/RETENTION-SCHEDULE-DRAFT.md (no deletions)
+- G8 / C14: drafts/TRANSFERS-MAP-DRAFT.md (safeguards UNCONFIRMED)
+- G9 / C15: drafts/PROCESSOR-LIST-DRAFT.md (contract not verified)
+- G10 / C18: drafts/ICO-TOOLKIT-TRACKER-DRAFT.md
+- G11 / C16: drafts/PRIVACY-NOTICE-INVENTORY.md
 
-- **Owner job**: DPO sign-off on DPIAs; council review for ROPA consolidation
+## Remaining GAP
+### G4 — DPIA sign-off and DPO advice missing — control C7 — GAP
+- Evidence: all 13 drafts carry "DRAFT — NOT SIGNED OFF".
+- Free fix: none in engineering. Sign-off is PARKED (Andy/DPO).
+- Owner job: PARKED-ITEMS.md.
+
+## Not gaps in this run
+- C8 (Art 36) is N-A until a DPIA shows residual high risk.
+- C17 (DPO) and C19 (ICO fee) are PARKED, not GAP.
+
+## EVIDENCE
+- Draft paths under readiness/shadow-standards/39-gdpr-accountability/drafts/.
+- Pack verifier: factory-tasks/shadow-gdpr-accountability-20261116/out/verify-gdpr-pack.py via rt.

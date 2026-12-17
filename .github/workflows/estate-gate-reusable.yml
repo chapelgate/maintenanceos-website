@@ -1,0 +1,207 @@
+name: Chapelgate Estate Gate
+
+on:
+  workflow_call:
+    inputs:
+      allow_test_only:
+        description: >-
+          Opt-in (default false). When true, a PR whose changes are only
+          additions/edits under tests/ (plus optionally docs/FACTORY_BACKLOG.md),
+          with no deleted or renamed-away files, passes without a Spec Kit route.
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  estate-gate:
+    # Self-hosted on jobs droplet (zero GitHub hosted-minute spend).
+    # Only same-repo PRs (no forks) may use this runner.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, estate]
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate task route
+        shell: bash
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          ALLOW_TEST_ONLY: ${{ inputs.allow_test_only }}
+        run: |
+          set -euo pipefail
+
+          fail() { echo "::error::$*"; exit 1; }
+
+          [ -n "${BASE_SHA:-}" ] && [ -n "${HEAD_SHA:-}" ] ||             fail "Estate Gate requires a pull_request caller."
+
+          git diff --name-only "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/estate-changed.txt"
+          [ -s "$RUNNER_TEMP/estate-changed.txt" ] || fail "No changed files found."
+
+          changed_count="$(wc -l < "$RUNNER_TEMP/estate-changed.txt" | tr -d ' ')"
+          if [ "$changed_count" = "1" ] && grep -Fxq '.github/workflows/estate-gate.yml' "$RUNNER_TEMP/estate-changed.txt"; then
+            grep -Eq '^[[:space:]]*uses:[[:space:]]*\./\.github/workflows/estate-gate-reusable\.yml[[:space:]]*$' .github/workflows/estate-gate.yml || \
+              fail "Public repo Estate Gate caller must use ./.github/workflows/estate-gate-reusable.yml. A private reusable workflow cannot be called from a public repository."
+            if grep -Eq '^[[:space:]]*(run|secrets):' .github/workflows/estate-gate.yml; then
+              fail "Estate Gate caller may not contain run or secrets blocks."
+            fi
+            if grep -Eq 'chapelgate/agent-skills/\.github/workflows/estate-gate\.yml@' .github/workflows/estate-gate.yml; then
+              fail "Public repo must not call the private agent-skills Estate Gate workflow."
+            fi
+            echo "PASS: deterministic Estate Gate caller bootstrap/update."
+            exit 0
+          fi
+
+          route="$(printf '%s\n' "${PR_BODY:-}" | sed -nE 's/^[[:space:]]*Estate-Route:[[:space:]]*([A-Za-z_]+).*/\1/ip' | head -1 | tr '[:lower:]' '[:upper:]')"
+          artifact="$(printf '%s\n' "${PR_BODY:-}" | sed -nE 's/^[[:space:]]*Estate-Artifact:[[:space:]]*(.+)[[:space:]]*$/\1/ip' | head -1)"
+          preflight="$(printf '%s\n' "${PR_BODY:-}" | sed -nE 's/^[[:space:]]*Estate-Preflight:[[:space:]]*(.+)[[:space:]]*$/\1/ip' | head -1 | tr '[:upper:]' '[:lower:]')"
+          converged="$(printf '%s\n' "${PR_BODY:-}" | sed -nE 's/^[[:space:]]*Estate-Converged:[[:space:]]*(.+)[[:space:]]*$/\1/ip' | head -1 | tr '[:upper:]' '[:lower:]')"
+          rollback="$(printf '%s\n' "${PR_BODY:-}" | sed -nE 's/^[[:space:]]*Estate-Rollback:[[:space:]]*(.+)[[:space:]]*$/\1/ip' | head -1)"
+          security_audit="$(printf '%s\n' "${PR_BODY:-}" | sed -nE 's/^[[:space:]]*Estate-Security-Audit:[[:space:]]*([A-Za-z_-]+).*/\1/ip' | head -1 | tr '[:upper:]' '[:lower:]')"
+          security_audit_sha="$(printf '%s\n' "${PR_BODY:-}" | sed -nE 's/^[[:space:]]*Estate-Security-Audit-SHA:[[:space:]]*([0-9A-Fa-f]{40})[[:space:]]*$/\1/ip' | head -1 | tr '[:upper:]' '[:lower:]')"
+          security_audit_source="$(printf '%s\n' "${PR_BODY:-}" | sed -nE 's/^[[:space:]]*Estate-Security-Audit-Source:[[:space:]]*(.+)[[:space:]]*$/\1/ip' | head -1)"
+          security_audit_receipt="$(printf '%s\n' "${PR_BODY:-}" | sed -nE 's/^[[:space:]]*Estate-Security-Audit-Receipt:[[:space:]]*(sha256:[0-9A-Fa-f]{64})[[:space:]]*$/\1/ip' | head -1 | tr '[:upper:]' '[:lower:]')"
+
+          validate_security_audit_receipt() {
+            local status="$1" audited_sha="$2" source="$3" receipt="$4" head_sha="$5"
+            local expected_source="cloudflare/security-audit-skill@c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
+            local zero_receipt="sha256:0000000000000000000000000000000000000000000000000000000000000000"
+
+            [ "$status" = "passed" ] || return 11
+            [ "$audited_sha" = "$(printf '%s' "$head_sha" | tr '[:upper:]' '[:lower:]')" ] || return 12
+            [ "$source" = "$expected_source" ] || return 13
+            [[ "$receipt" =~ ^sha256:[0-9a-f]{64}$ ]] || return 14
+            [ "$receipt" != "$zero_receipt" ] || return 15
+          }
+
+          # Deterministic contract tests run inside the same implementation that enforces the gate.
+          test_sha="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          test_digest="sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          validate_security_audit_receipt "passed" "$test_sha"             "cloudflare/security-audit-skill@c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"             "$test_digest" "$test_sha" || fail "Security-audit receipt validator positive self-test failed."
+          if validate_security_audit_receipt "" "$test_sha"             "cloudflare/security-audit-skill@c1c8a8c1471069fb0e188eeaff69b8e8db6564a8" "$test_digest" "$test_sha"; then
+            fail "Security-audit receipt validator accepted missing status."
+          fi
+          if validate_security_audit_receipt "passed" "cccccccccccccccccccccccccccccccccccccccc"             "cloudflare/security-audit-skill@c1c8a8c1471069fb0e188eeaff69b8e8db6564a8" "$test_digest" "$test_sha"; then
+            fail "Security-audit receipt validator accepted stale/wrong SHA."
+          fi
+          if validate_security_audit_receipt "passed" "$test_sha"             "cloudflare/security-audit-skill@main" "$test_digest" "$test_sha"; then
+            fail "Security-audit receipt validator accepted an unapproved upstream ref."
+          fi
+          if validate_security_audit_receipt "passed" "$test_sha"             "cloudflare/security-audit-skill@c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"             "sha256:0000000000000000000000000000000000000000000000000000000000000000" "$test_sha"; then
+            fail "Security-audit receipt validator accepted placeholder digest."
+          fi
+
+          trivial=true
+          while IFS= read -r file; do
+            case "$file" in
+              README.md|CHANGELOG.md|LICENSE|LICENSE.md|docs/*|evidence/*) ;;
+              *) trivial=false ;;
+            esac
+          done < "$RUNNER_TEMP/estate-changed.txt"
+
+          if [ "$trivial" = true ]; then
+            if [ -z "$route" ] || [ "$route" = "TRIVIAL" ]; then
+              echo "PASS: narrow documentation/evidence fast path."
+              exit 0
+            fi
+          fi
+
+          # Opt-in test-only fast path (caller passes allow_test_only: true).
+          # Owner-approved for chapelgate/landlord-os factory test PRs, 10 Oct 2026.
+          if [ "${ALLOW_TEST_ONLY:-false}" = "true" ]; then
+            # Merge-base (three-dot) diff: only what the PR branch itself changes, so newer
+            # commits on the base branch are not mistaken for PR changes.
+            git diff --no-renames --name-only "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/estate-changed-norenames.txt"
+            test_only=true
+            while IFS= read -r file; do
+              case "$file" in
+                tests/*|docs/FACTORY_BACKLOG.md) ;;
+                *) test_only=false ;;
+              esac
+            done < "$RUNNER_TEMP/estate-changed-norenames.txt"
+            [ -s "$RUNNER_TEMP/estate-changed-norenames.txt" ] || test_only=false
+            if [ "$test_only" = true ]; then
+              deleted="$(git diff --no-renames --diff-filter=D --name-only "$BASE_SHA...$HEAD_SHA")"
+              [ -z "$deleted" ] || fail "Test-only fast path does not allow deleting files: $deleted"
+              if [ -z "$route" ] || [ "$route" = "TRIVIAL" ] || [ "$route" = "TEST_ONLY" ]; then
+                echo "PASS: opt-in test-only fast path (tests/ additions/edits only)."
+                exit 0
+              fi
+            fi
+          fi
+
+          [ "$preflight" = "yes" ] || [ "$preflight" = "passed" ] ||             fail "Missing 'Estate-Preflight: yes'. Run chapelgate-skill-first first."
+          [ -n "$route" ] || fail "Missing Estate-Route in pull request body."
+
+          case "$route" in
+            READ_ONLY)
+              fail "READ_ONLY work must not create a pull request."
+              ;;
+            TRIVIAL)
+              fail "TRIVIAL route contains non-trivial files. Use the applicable Spec Kit route."
+              ;;
+            BUG)
+              [[ "$artifact" == .specify/bugs/* ]] ||                 fail "BUG requires Estate-Artifact: .specify/bugs/<slug>"
+              for name in assessment.md fix.md test.md; do
+                [ -f "$artifact/$name" ] || fail "BUG artifact missing $artifact/$name"
+              done
+              grep -Eiq '(^|[^[:alpha:]])verified([^[:alpha:]]|$)' "$artifact/test.md" ||                 fail "BUG test.md does not contain verified verdict."
+              ;;
+            FEATURE|HIGH_RISK)
+              [[ "$artifact" == specs/* ]] ||                 fail "$route requires Estate-Artifact: specs/<feature>"
+              for name in spec.md plan.md tasks.md; do
+                [ -f "$artifact/$name" ] || fail "$route artifact missing $artifact/$name"
+              done
+              if grep -Eq '^[[:space:]]*-[[:space:]]*\[[[:space:]]\]' "$artifact/tasks.md"; then
+                fail "$route tasks.md still contains unchecked tasks."
+              fi
+              [ "$converged" = "yes" ] || [ "$converged" = "converged" ] ||                 fail "$route requires 'Estate-Converged: yes' after /speckit-converge."
+              readiness="$artifact/build-readiness.md"
+              [ -f "$readiness" ] || fail "$route requires $readiness (copy templates/build-readiness.md and complete every group)."
+              awk -v f="$readiness" '
+                /^## [1-8]\. /{ if (g) { if (st=="" || length(rs)<10) { bad=bad " group " g; } } g=substr($2,1,1); st=""; rs=""; next }
+                g && /^Status:[[:space:]]*(APPLIES|NOT_APPLICABLE|ALREADY_COVERED)[[:space:]]*$/ { st=$2; next }
+                g && /^Reason:[[:space:]]*.+/ { rs=substr($0,8); sub(/^[[:space:]]+/,"",rs); next }
+                END{ if (g) { if (st=="" || length(rs)<10) bad=bad " group " g }
+                     if (g!=8) bad=bad " (fewer than 8 groups)";
+                     if (bad!="") { print "Incomplete build-readiness:" bad > "/dev/stderr"; exit 1 } }' "$readiness" ||                 fail "build-readiness.md is incomplete: every group 1-8 needs a valid Status and a Reason of at least 10 characters."
+              if [ "$route" = "HIGH_RISK" ]; then
+                [ -n "$rollback" ] || fail "HIGH_RISK requires Estate-Rollback in pull request body."
+                case "$(printf '%s' "$rollback" | tr '[:upper:]' '[:lower:]')" in
+                  no|none|n/a|na) fail "HIGH_RISK rollback cannot be empty/none." ;;
+                esac
+
+                if validate_security_audit_receipt                   "$security_audit" "$security_audit_sha" "$security_audit_source"                   "$security_audit_receipt" "$HEAD_SHA"; then
+                  :
+                else
+                  receipt_rc=$?
+                  case "$receipt_rc" in
+                    11) fail "HIGH_RISK requires 'Estate-Security-Audit: passed'." ;;
+                    12) fail "Estate-Security-Audit-SHA must equal the exact pull-request HEAD SHA." ;;
+                    13) fail "Estate-Security-Audit-Source must be the approved pinned Cloudflare security-audit ref." ;;
+                    14) fail "Estate-Security-Audit-Receipt must be a sha256:<64 hex> digest." ;;
+                    15) fail "Estate-Security-Audit-Receipt cannot be a placeholder zero digest." ;;
+                    *) fail "Security-audit receipt validation failed." ;;
+                  esac
+                fi
+              fi
+              ;;
+            IDEA)
+              [[ "$artifact" == .specify/assessments/* ]] ||                 fail "IDEA requires Estate-Artifact: .specify/assessments/<slug>"
+              for name in intake.md research.md problem.md concept.md decision.md; do
+                [ -f "$artifact/$name" ] || fail "IDEA artifact missing $artifact/$name"
+              done
+              ;;
+            *)
+              fail "Unknown Estate-Route '$route'."
+              ;;
+          esac
+
+          echo "PASS: Chapelgate Estate Gate route=$route artifact=$artifact"

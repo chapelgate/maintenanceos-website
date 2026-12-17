@@ -9,7 +9,7 @@
 :root {
   /* Chapelgate Mandatory Design System matching https://chapelgate-technologies-site-nciy8.ondigitalocean.app */
   --color-ink: #0F172A;
-  --color-muted: #475569;
+  --color-muted: #334155;
   --color-paper: #F8FAFC;
   --color-surface: #FFFFFF;
   --color-border: #E2E8F0;
@@ -406,8 +406,30 @@ summary:focus-visible {
 
 .feature-status-chip--under-test {
   border: 1px solid var(--color-warn);
-  background: var(--color-paper);
+  background: var(--color-surface);
   color: var(--color-warn);
+}
+
+.feature-status-mark {
+  display: inline-block;
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+}
+
+.feature-status-mark--verified {
+  background: var(--color-accent);
+}
+
+.feature-status-mark--preview {
+  border: 1.5px solid var(--color-warn);
+  background: var(--color-surface);
+}
+
+.cookie-consent-banner {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
 }
 
 /* Compact home role chips — scan only, no new claims. */

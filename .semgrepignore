@@ -1,0 +1,5 @@
+# CSO MOSW-F102 scoping (2026-12-04): exclude non-application code from the app security gate.
+# Test fixtures: third-party sample HTML captured for the onboarding-ingest parser tests, not shipped.
+packages/*/src/fixtures/
+# gh-aw generated agentic-workflow lock files: auto-generated, marked "DO NOT EDIT" (edit the source .md + `gh aw compile`).
+.github/workflows/*.lock.yml

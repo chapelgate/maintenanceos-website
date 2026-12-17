@@ -10,15 +10,18 @@ import {
  */
 export function FeatureStatusChip({ status }: { status: MarketingCardStatus }) {
   const label = marketingFeatureStatusLabel[status];
-  const mark = status === "VERIFIED" ? "✓" : "○";
   const tone =
     status === "VERIFIED"
       ? "feature-status-chip feature-status-chip--verified"
       : "feature-status-chip feature-status-chip--under-test";
+  const markTone =
+    status === "VERIFIED"
+      ? "feature-status-mark feature-status-mark--verified"
+      : "feature-status-mark feature-status-mark--preview";
 
   return (
     <span className={tone}>
-      <span aria-hidden="true">{mark}</span>
+      <span aria-hidden="true" className={markTone} />
       {label}
     </span>
   );

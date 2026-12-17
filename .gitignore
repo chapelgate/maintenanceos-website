@@ -46,3 +46,6 @@ next-env.d.ts
 # local cross-engine browser diagnostics
 .browser-cross-engine/
 repo/
+
+# estate job output never belongs in this public repo (MOSW-F103)
+factory-tasks/

@@ -71,12 +71,8 @@ function FaqAccordionComponent({ items }: FaqAccordionProps) {
   };
 
   return (
-    <section className="faq-accordion" aria-labelledby="faq-heading">
-      <div
-        className="mb-6"
-        role="search"
-        aria-label="Filter FAQs"
-      >
+    <section className="faq-accordion" aria-label="Frequently asked questions">
+      <div className="mb-6">
         <label htmlFor="faq-search" className="sr-only">
           Search FAQs
         </label>
