@@ -3,13 +3,9 @@ import test from "node:test";
 import { provisionAgent, validateProvisioningRequest } from "./engine.ts";
 import { MemoryProvisioningStore } from "./store.ts";
 import { validProvisioningEnvelope } from "./test-fixture.ts";
+import { testProvisioningPrincipal } from "./testing/hmac-fixture.ts";
 
-const PRINCIPAL = {
-  id: "provisioner_main",
-  keyId: "key_main",
-  secret: "0123456789abcdef0123456789abcdef",
-  tenantRefs: ["tenant_acme"],
-};
+const PRINCIPAL = testProvisioningPrincipal();
 
 test("canonical Step-7 evidence advances lifecycle only to provisioning", async () => {
   const request = await validProvisioningEnvelope();

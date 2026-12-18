@@ -46,6 +46,10 @@ test("headers match static-security-headers.ts HTTP baseline", async () => {
     mod.DESIRED_HTTP_HEADERS["Permissions-Policy"],
   );
   assert.equal(
+    STATIC_EXPORT_SECURITY_HEADERS["Cross-Origin-Resource-Policy"],
+    mod.DESIRED_HTTP_HEADERS["Cross-Origin-Resource-Policy"],
+  );
+  assert.equal(
     STATIC_EXPORT_SECURITY_HEADERS["Content-Security-Policy"],
     mod.CONTENT_SECURITY_POLICY_HTTP,
   );

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import test from "node:test";
 import { probeCalendarConnector, probeSignedHttpsConnector } from "./external.ts";
+import { testHmacKeyHex } from "../testing/hmac-fixture.ts";
 
 test("calendar mock is rejected; configured Google provider passes", async () => {
   const connector = {
@@ -55,16 +56,16 @@ test("signed HTTPS readiness requires server secret and signs the health challen
   assert.equal(missing.ok, false);
   assert.equal(called, false);
 
-  const secret = "0123456789abcdef0123456789abcdef";
+  const signingMaterial = testHmacKeyHex();
   const timestamp = 1234567890;
   const nonce = "nonce1234567890abcdef";
-  const expected = createHmac("sha256", secret)
+  const expected = createHmac("sha256", signingMaterial)
     .update(["GET", "/health", String(timestamp), nonce].join("\n"))
     .digest("hex");
   const ready = await probeSignedHttpsConnector({
     connector,
     kind: "crm",
-    env: { CRM_CONNECTOR_SECRET: secret },
+    env: { CRM_CONNECTOR_SECRET: signingMaterial },
     nowMs: timestamp,
     nonce,
     transport: async (request) => {

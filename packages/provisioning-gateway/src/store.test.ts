@@ -7,13 +7,9 @@ import { provisionAgent } from "./engine.ts";
 import { FileProvisioningStore } from "./store.ts";
 import { ADAPTER_READINESS_VERSION } from "./adapters/types.ts";
 import { validProvisioningEnvelope } from "./test-fixture.ts";
+import { testProvisioningPrincipal } from "./testing/hmac-fixture.ts";
 
-const PRINCIPAL = {
-  id: "provisioner_main",
-  keyId: "key_main",
-  secret: "0123456789abcdef0123456789abcdef",
-  tenantRefs: ["tenant_acme"],
-};
+const PRINCIPAL = testProvisioningPrincipal();
 
 test("file store persists idempotency and provisioning records across restart", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mos-provisioning-"));

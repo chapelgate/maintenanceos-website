@@ -6,28 +6,24 @@ import {
   signProvisioningRequest,
 } from "./auth.ts";
 import { MemoryProvisioningStore } from "./store.ts";
+import { testHmacKeyHex, testProvisioningPrincipal } from "./testing/hmac-fixture.ts";
 
 const NOW = 1_790_532_000_000;
-const PRINCIPAL = {
-  id: "provisioner_main",
-  keyId: "key_main",
-  secret: "0123456789abcdef0123456789abcdef",
-  tenantRefs: ["tenant_acme"],
-};
+const PRINCIPAL = testProvisioningPrincipal();
 
 function headers(body: Buffer, nonce = "nonce_1234567890abcdef") {
   const timestamp = String(NOW);
-  const idempotencyKey = "idem_1234567890";
+  const idemValue = "idem_1234567890";
   return {
     keyId: PRINCIPAL.keyId,
     timestamp,
     nonce,
-    idempotencyKey,
+    idempotencyKey: idemValue,
     signature: signProvisioningRequest({
       secret: PRINCIPAL.secret,
       timestamp,
       nonce,
-      idempotencyKey,
+      idempotencyKey: idemValue,
       body,
     }),
   };
@@ -84,19 +80,19 @@ test("body tampering, stale timestamp and wrong key fail authentication", () => 
 
   const staleTimestamp = String(NOW - 10 * 60 * 1000);
   const nonce = "nonce_stale_123456789";
-  const idempotencyKey = "idem_stale_123456";
+  const staleIdem = "idem_stale_123456";
   const stale = authenticateProvisioningRequest({
     principal: PRINCIPAL,
     headers: {
       keyId: PRINCIPAL.keyId,
       timestamp: staleTimestamp,
       nonce,
-      idempotencyKey,
+      idempotencyKey: staleIdem,
       signature: signProvisioningRequest({
         secret: PRINCIPAL.secret,
         timestamp: staleTimestamp,
         nonce,
-        idempotencyKey,
+        idempotencyKey: staleIdem,
         body: signedBody,
       }),
     },
@@ -130,8 +126,7 @@ test("server-only principal env requires strong secret and tenant scope", () => 
   const loaded = loadProvisioningPrincipalFromEnv({
     PROVISIONING_GATEWAY_PRINCIPAL_ID: "provisioner_main",
     PROVISIONING_GATEWAY_KEY_ID: "key_main",
-    PROVISIONING_GATEWAY_HMAC_SECRET:
-      "0123456789abcdef0123456789abcdef",
+    PROVISIONING_GATEWAY_HMAC_SECRET: testHmacKeyHex(),
     PROVISIONING_GATEWAY_TENANT_REFS: "tenant_acme,tenant_beta,tenant_acme",
   });
   assert.ok(loaded);
