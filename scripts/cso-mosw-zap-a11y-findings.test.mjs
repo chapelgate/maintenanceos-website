@@ -58,11 +58,14 @@ test("MOSW-ZAP-CSP-01 and XFO-01 served paths carry hashed CSP, DENY, frame-ance
     const address = server.address();
     const port = typeof address === "object" && address ? address.port : 0;
     try {
-      for (const urlPath of ["/", "/_next/static/chunk.js", "/robots.txt", "/_next/"]) {
+      for (const urlPath of ["/", "/_next/static/chunk.js", "/robots.txt", "/release.json", "/_next/"]) {
         const res = await fetch(`http://127.0.0.1:${port}${urlPath}`);
         const csp = res.headers.get("content-security-policy") || "";
+        assert.equal(res.headers.get("x-content-type-options"), "nosniff", urlPath);
         assert.equal(res.headers.get("x-frame-options"), "DENY", urlPath);
+        assert.equal(res.headers.get("cross-origin-resource-policy"), "same-origin", urlPath);
         assert.match(csp, /frame-ancestors 'none'/, urlPath);
+        assert.match(csp, /worker-src 'self'/, urlPath);
         assert.doesNotMatch(csp, /script-src[^;]*'unsafe-inline'/, urlPath);
         assert.doesNotMatch(csp, /style-src[^;]*'unsafe-inline'/, urlPath);
         assert.match(csp, /Content-Security-Policy|script-src 'self'/, urlPath);

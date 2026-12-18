@@ -29,6 +29,7 @@ export const STATIC_EXPORT_SECURITY_HEADERS = {
   "X-Frame-Options": "DENY",
   "Permissions-Policy":
     "camera=(), microphone=(), geolocation=(), payment=()",
+  "Cross-Origin-Resource-Policy": "same-origin",
   "Content-Security-Policy": contentSecurityPolicyHttp(),
 };
 

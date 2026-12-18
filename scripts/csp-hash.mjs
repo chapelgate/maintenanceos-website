@@ -42,6 +42,8 @@ export function contentSecurityPolicyHttp(hashes = { scriptHashes: [], styleHash
     "base-uri 'self'",
     "frame-src 'none'",
     "object-src 'none'",
+    "worker-src 'self'",
+    "manifest-src 'self'",
     "frame-ancestors 'none'",
   ].join("; ");
 }

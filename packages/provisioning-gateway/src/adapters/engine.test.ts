@@ -8,13 +8,9 @@ import {
   readinessMatchesProvisioning,
 } from "./engine.ts";
 import type { AdapterRegistry, AdapterTransport } from "./types.ts";
+import { testProvisioningPrincipal } from "../testing/hmac-fixture.ts";
 
-const PRINCIPAL = {
-  id: "provisioner_main",
-  keyId: "key_main",
-  secret: "0123456789abcdef0123456789abcdef",
-  tenantRefs: ["tenant_acme"],
-};
+const PRINCIPAL = testProvisioningPrincipal();
 const AC = "AC" + "a".repeat(32);
 const PN = "PN" + "b".repeat(32);
 const ENV = {

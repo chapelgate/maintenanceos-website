@@ -5,14 +5,10 @@ import { signProvisioningRequest } from "./auth.ts";
 import { createProvisioningServer } from "./server.ts";
 import { MemoryProvisioningStore } from "./store.ts";
 import { validProvisioningEnvelope } from "./test-fixture.ts";
+import { testProvisioningPrincipal } from "./testing/hmac-fixture.ts";
 
 const NOW = 1_790_532_000_000;
-const PRINCIPAL = {
-  id: "provisioner_main",
-  keyId: "key_main",
-  secret: "0123456789abcdef0123456789abcdef",
-  tenantRefs: ["tenant_acme"],
-};
+const PRINCIPAL = testProvisioningPrincipal();
 
 type Response = {
   status: number;

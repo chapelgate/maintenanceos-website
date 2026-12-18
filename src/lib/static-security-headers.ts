@@ -22,6 +22,7 @@ export const DESIRED_HTTP_HEADERS = {
   "X-Frame-Options": "DENY",
   "Permissions-Policy":
     "camera=(), microphone=(), geolocation=(), payment=()",
+  "Cross-Origin-Resource-Policy": "same-origin",
 } as const;
 
 type CspEnv = string | undefined;
@@ -76,6 +77,8 @@ export function contentSecurityPolicy(
     "base-uri 'self'",
     "frame-src 'none'",
     "object-src 'none'",
+    "worker-src 'self'",
+    "manifest-src 'self'",
   ].join("; ");
 }
 
